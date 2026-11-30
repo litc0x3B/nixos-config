@@ -1,12 +1,5 @@
 
 // Floating Noctalia settings window.
-window-rule {
-  match app-id="dev.noctalia.Noctalia"
-  open-floating true
-  default-column-width { proportion 0.3; }
-  default-window-height { proportion 0.99; }
-}
-
 // window-rule {
 //     match is-floating=true
 //     default-window-height { fixed 800; }
@@ -25,6 +18,19 @@ window-rule {
     // opacity 0.5
     default-floating-position x=20 y=5 relative-to="top-right"
     // baba-is-float true
+}
+
+window-rule {
+    match app-id="^dev.zed.Zed$"
+    match app-id="^code$"
+    match app-id="^firefox$"
+    default-column-width { proportion 0.66667; }
+}
+
+window-rule {
+    // match app-id="^com.github.neithern.g4music$"
+    match app-id="^kitty$"
+    default-column-width { proportion 0.33333; }
 }
 
 window-rule {

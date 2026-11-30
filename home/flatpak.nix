@@ -17,6 +17,7 @@ in
 {
   services.flatpak = {
     enable = true;
+    update.onActivation = true;
 
     remotes = # Flathub is the default initialized by this flake.
       [
@@ -34,7 +35,9 @@ in
       "com.vysp3r.ProtonPlus"
       "com.github.tchx84.Flatseal"
       # "de.haeckerfelix.Fragments"
-      { appId = "xyz.lalaggi.semitone"; origin = "lalaggi-flatpak";  }
+      # { appId = "xyz.lalaggi.semitone"; origin = "lalaggi-flatpak";  }
+      # "io.bassi.Amberol"
+      "com.github.neithern.g4music"
       # "com.usebottles.bottles"
       # "io.github.giantpinkrobots.varia"
       #
@@ -43,10 +46,15 @@ in
     #   "org.gtk.Gtk3theme.adw-gtk3"
     #   "org.gtk.Gtk3theme.adw-gtk3-dark"
     # ];
+    #
 
     overrides = {
       writeMode = "replace";
       settings = {
+
+#         "com.github.neithern.g4music" = {
+#
+#         };
 
         "com.usebottles.bottles" = {
           Context.filesystems = [
@@ -61,6 +69,7 @@ in
         global = {
           Context.filesystems = [
             # Доступ к хранилищу Nix для чтения файлов по симлинкам
+            "host"
             "/nix/store:ro"
 
             # Профиль пользователя Home Manager

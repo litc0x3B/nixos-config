@@ -4,6 +4,7 @@
   myConfig,
   self,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -32,9 +33,24 @@ in
     wallpaper.enabled = false;
   };
 
-  home.file."Pictures/Drive Pictures".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/pictures";
-  home.file."Pictures/Wallpapers".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/linux-sync/wallpapers";
-  home.file."Sync".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/save_files";
+  home.file."Pictures/Drive Pictures".source =
+    config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/pictures";
+  home.file."Pictures/Wallpapers".source =
+    config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/linux-sync/wallpapers";
+  home.file."Sync".source =
+    config.lib.file.mkOutOfStoreSymlink "/mnt/storage/GoogleDriveLoli/save_files";
+  home.file."Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Downloads";
+  home.file."Music".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Music";
+  home.file."Videos".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Videos";
+
+
+  home.activation = {
+    myActivationAction = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p /mnt/storage/Downloads
+      mkdir -p /mnt/storage/Music
+      mkdir -p /mnt/storage/Videos
+    '';
+  };
 
   home.packages = with pkgs; [
     # w engine
@@ -42,6 +58,10 @@ in
     ffmpeg
 
     gale
+    (callPackage ../../../home/recomplauncher-patched.nix {
+      recomplauncherFlake = inputs.recomplauncher;
+    })
+
     # osu-lazer-bin
     # deadlock-mod-manager
   ];

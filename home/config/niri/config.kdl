@@ -19,6 +19,7 @@ layout {
       corner-radius 3
     }
     gaps 8
+    always-center-single-column
 }
 
 
@@ -125,6 +126,7 @@ animations {
 window-rule {
   // Rounded corners for a modern look.
   geometry-corner-radius 10
+
   // Clips window contents to the rounded corner boundaries.
   // opacity 0.9
   clip-to-geometry true
@@ -426,6 +428,6 @@ recent-windows {
 
 
 
-include optional=true "window-rules.kdl"
 include optional=true "extra-config.kdl"
 include optional=true "host-overrides.kdl"
+include optional=true "window-rules.kdl"

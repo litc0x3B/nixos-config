@@ -1,20 +1,32 @@
+
+
 window-rule {
     match is-active=false
     // opacity 0.9
-    background-effect {
-        blur true
-    }
+    // background-effect {
+    //     blur true
+    // }
     focus-ring {
         off
         // width 0.5
     }
 }
 
+window-rule {
+  geometry-corner-radius 14
+}
+
+
 layout {
     focus-ring {
         // width 3
     }
-    gaps 4
+    gaps 6
+    shadow {
+        on
+        offset x=0 y=10
+        // draw-behind-window true
+    }
     // struts {
     //     left 5
     //     right 5
@@ -22,9 +34,9 @@ layout {
     //     bottom 2
     // }
     struts {
-        left 7
-        right 7
-        // top 2  // Adjust this value to change the gap under a top bar
-        bottom 6
+        // left -2
+        // right -2
+        // top -2
+        // bottom -1
     }
 }

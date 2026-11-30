@@ -8,6 +8,27 @@ let
     config = { inherit (pkgs.config) allowUnfree; };
     system = pkgs.stdenv.hostPlatform.system;
   };
+
+  rawAppManager = inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  fhsArgs = pkgs.appimageTools.defaultFhsEnvArgs;
+  appManagerFhs = pkgs.buildFHSEnv (
+    pkgs.lib.recursiveUpdate fhsArgs {
+      name = "app-manager";
+      targetPkgs = pkgs: [
+        rawAppManager
+        pkgs.appimageTools.appimage-exec
+      ] ++ fhsArgs.targetPkgs pkgs;
+      runScript = "${rawAppManager}/bin/app-manager";
+      extraInstallCommands = ''
+        mkdir -p $out/share
+        cp -r ${rawAppManager}/share/* $out/share/ 2>/dev/null || true
+        if [ -d $out/share/applications ]; then
+          substituteInPlace $out/share/applications/*.desktop \
+            --replace-warn "${rawAppManager}/bin/app-manager" "$out/bin/app-manager" || true
+        fi
+      '';
+    }
+  );
 in
 {
   home.packages = with pkgs; [
@@ -107,6 +128,7 @@ in
     # pixelorama
     pkgs-unfree.aseprite
     dotnet-sdk_10
+    # roslyn
     devenv
     uv
 
@@ -123,8 +145,12 @@ in
 
     file
     handlr-regex
-    inputs.app-manager.packages.x86_64-linux.default
+    rawAppManager
     pkgs.junction
+    # gui-for-singbox
+    v2rayn
+    baobab
+    # quiver-launcher
     # inputs.sda-qt6.packages.${system}.default
     # ristretto
     # gapless

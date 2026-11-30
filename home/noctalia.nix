@@ -25,5 +25,8 @@
     [theme.templates.user.obsidian_extra]
     input_path = "/home/litc/.local/state/noctalia/community-templates/obsidian/obsidian.css"
     output_path = "/home/litc/Obsidian/Vault/.obsidian/snippets/noctalia.css"
+
+    [shell]
+    avatar_path = "${./lavenza-breakfast.jpg}"
   '';
 }

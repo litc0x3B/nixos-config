@@ -434,6 +434,26 @@
         "type": "github"
       }
     },
+    "recomplauncher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795490715,
+        "narHash": "sha256-5cL3a4z20KE6mDHuJj7pN1iDK7qVO8rZUtZo9d4rShE=",
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "rev": "9b8998d0bd5dd1194b2719c5db0c81e3cbb1efb4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agypatch": "agypatch",
@@ -452,6 +472,7 @@
         "nur": "nur",
         "qtengine": "qtengine",
         "rc-sync": "rc-sync",
+        "recomplauncher": "recomplauncher",
         "sda-qt6": "sda-qt6"
       }
     },

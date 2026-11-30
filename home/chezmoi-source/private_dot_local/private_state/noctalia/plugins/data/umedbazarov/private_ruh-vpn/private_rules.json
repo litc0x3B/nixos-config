@@ -100,5 +100,53 @@
     "enabled": true,
     "type": "force-proxy",
     "pattern": "*.wikimedia.org"
+  },
+  {
+    "id": "7a18d2bf844a",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "discourse.gnome.org"
+  },
+  {
+    "id": "1ea0dd01624e",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.rekordbox.com"
+  },
+  {
+    "id": "238bae1d5d13",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.raindrop.io"
+  },
+  {
+    "id": "72f008ed49b5",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "api.raindrop.io"
+  },
+  {
+    "id": "9d34f78a4ae0",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.dolphin-emu.org"
+  },
+  {
+    "id": "312592c13a36",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.quiverlauncher.com"
+  },
+  {
+    "id": "37e3e36f5b29",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.snopyta.org"
+  },
+  {
+    "id": "2fdd7f178972",
+    "enabled": true,
+    "type": "force-proxy",
+    "pattern": "*.steamgriddb.com"
   }
 ]

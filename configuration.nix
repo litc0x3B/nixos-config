@@ -13,7 +13,7 @@
 {
   imports = [
     ./non-nix-fixes.nix
-    ./nix-ld.nix
+    ./fhs-compat.nix
   ];
 
   # Настройки загрузчика (bootloader) перенесены в hosts/<hostName>/default.nix
@@ -163,15 +163,7 @@
     defaultNetwork.settings.dns_enabled = true;
   };
 
-  programs.appimage.enable = true;
-  # programs.appimage.binfmt = true;
-  programs.appimage.package = pkgs.appimage-run.override
-  {
-    extraPkgs = pkgs: with pkgs;
-    [
-      icu
-    ];
-  };
+  services.envfs.enable = true;
 
   programs.fuse.enable = true;
 
@@ -241,6 +233,7 @@
         size = 24;
         path = pkgs.bibata-cursors;
       };
+      appearance.hide_logo = true;
     };
   };
 
@@ -350,6 +343,14 @@
     # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
     recommendedServices.enable = true;
   };
+
+  programs.dconf.enable = true;
+  # hardware.graphics.enable32Bit = true;
+  #
+  # programs.amnezia-vpn = {
+  #   enable = true;
+  #   package = pkgs.amnezia-vpn;
+  # };
 
   system.stateVersion = "26.05"; # DO NOT CHANGE THIS!
 

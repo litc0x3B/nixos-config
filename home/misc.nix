@@ -98,6 +98,20 @@ in
   programs.firefox = {
     enable = true;
 
+    policies.SearchEngines = {
+      Default = "google-russia";
+      Add = [
+        {
+          Name = "google-russia";
+          URLTemplate = "https://www.google.com/search?q={searchTerms}&gl=ru";
+          SuggestURLTemplate = "https://www.google.com/complete/search?client=firefox&q={searchTerms}&gl=ru";
+          Method = "GET";
+          IconURL = "https://www.google.com/favicon.ico";
+          Alias = "@gr";
+        }
+      ];
+    };
+
     nativeMessagingHosts = [
       noctalia-firefox-theme-host
     ];
@@ -269,4 +283,8 @@ in
 
   imports = [ inputs.sda-qt6.homeManagerModules.default ];
   programs.sda-qt6.enable = true;
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
+
+  # services.amberol.enable = true;
 }

@@ -4,6 +4,7 @@ palette_source = "wallpaper"
 [audio]
 enable_overdrive = true
 enable_sounds = true
+sound_volume = 0.19999999552965164
 
 [backdrop]
 enabled = true
@@ -18,15 +19,15 @@ order = [ "default" ]
     capsule_border = "outline_variant"
     capsule_border_width = 0.5
     capsule_opacity = 0.99999997764825821
-    center = [ "group:g3", "group:g5", "group:g7" ]
+    center = [ "group:g3", "group:g5", "status_2", "group:g7" ]
     concave_edge_corners = false
     end = [ "group:g4", "group:g6", "group:g2", "group:g8", "session" ]
     font_family = "FiraCode Nerd Font Med"
-    margin_edge = 8
+    margin_edge = 6
     margin_ends = 9
-    radius = 22
+    radius = 20
     start = [ "launcher", "group:g1", "taskbar" ]
-    thickness = 45
+    thickness = 47
 
         [[bar.default.capsule_group]]
         accordion = true
@@ -105,10 +106,10 @@ order = [ "default" ]
         accordion_direction = "end"
         border = "outline_variant"
         border_width = 0.5
-        enabled = true
+        enabled = false
         fill = "surface_container"
         id = "g7"
-        members = [ "group_icon", "launcher_2", "widget_5", "status_2", "vpn_widget", "toggle_2", "bar", "bar_2", "status" ]
+        members = [ "group_icon", "launcher_2", "widget_5", "vpn_widget", "toggle_2", "bar", "bar_2", "status" ]
         opacity = 0.91999995708465576
         padding = 6.0
 
@@ -127,6 +128,9 @@ order = [ "default" ]
 [control_center]
 hidden_tabs = [ "power", "bluetooth" ]
 
+    [control_center.media]
+    show_visualizer = false
+
     [[control_center.shortcuts]]
     type = "wifi"
 
@@ -139,16 +143,112 @@ hidden_tabs = [ "power", "bluetooth" ]
     [[control_center.shortcuts]]
     type = "bluetooth"
 
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 512.0
+    box_width = 1920.0
+    cx = 960.0
+    cy = 824.0
+    output = "DVI-D-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 48
+        centered = false
+        color_2 = "secondary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 336.0
+    box_width = 352.0
+    cx = 176.0
+    cy = 236.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "calendar"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = true
+        show_events = false
+        show_events_location = false
+        show_week_numbers = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 512.0
+    box_width = 1920.0
+    cx = 960.0
+    cy = 824.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        bands = 48
+        centered = false
+        color_2 = "secondary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 80.0
+    box_width = 160.0
+    cx = 96.0
+    cy = 588.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 128.0
+    box_width = 320.0
+    cx = 160.0
+    cy = 476.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
 [dock]
 active_opacity = 0.98999997787177563
 background_opacity = 0.81999998167157173
 border_width = 0.5
 concave_edge_corners = false
-enabled = true
+enabled = false
 icon_size = 37
 inactive_opacity = 0.97999997809529305
 launcher_position = "start"
-margin_edge = 8
+margin_edge = 6
 pinned = [ "firefox", "org.gnome.Nautilus", "kitty", "dev.zed.Zed", "vesktop" ]
 radius = 32
 reserve_space = false
@@ -170,10 +270,10 @@ monitors = [ "DVI-D-1" ]
 enabled = true
 schema_version = 2
 widget_order = [
+    "lockscreen-widget-0000000000000001",
     "lockscreen-login-box@Virtual-1",
     "lockscreen-login-box@HDMI-A-1",
-    "lockscreen-login-box@DVI-D-1",
-    "lockscreen-widget-0000000000000001"
+    "lockscreen-login-box@DVI-D-1"
 ]
 
     [lockscreen_widgets.grid]
@@ -285,7 +385,7 @@ widget_order = [
         centered = false
         color_2 = "secondary"
         mirrored = true
-        show_when_idle = true
+        show_when_idle = false
 
 [notification]
 background_opacity = 0.85999998077750206
@@ -297,7 +397,7 @@ background_opacity = 0.87999998033046722
 mini_open_near_click = true
 
 [plugin_settings."aristides/udiskie"]
-file_manager_cmd = "nautilus"
+file_manager_cmd = "xdg-open"
 
 [plugin_settings."dotnetrob/cat"]
 panel_placement = "floating"
@@ -344,7 +444,6 @@ enabled = [
     "noctalia/wallhaven",
     "dotnetrob/cat",
     "knyrps/nix-search",
-    "umedbazarov/ruh-vpn",
     "kenn/keybind-cheatsheet",
     "oldirtty/color_picker",
     "notfinaldev/web-search",
@@ -354,6 +453,7 @@ enabled = [
 ]
 
 [shell]
+avatar_path = "/nix/store/ckyhndk7pcx4xv0dzv1hcpsxjd04wcss-lavenza-breakfast.jpg"
 button_borders = true
 card_borders = true
 external_ip_enabled = true
@@ -380,14 +480,15 @@ telemetry_enabled = true
 
     [shell.panel]
     control_center_placement = "floating"
+    floating_offset = 4
     open_near_click_control_center = true
     open_near_click_wallpaper = true
     transparency_mode = "soft"
     wallpaper_placement = "floating"
 
     [shell.screen_corners]
-    enabled = true
-    size = 30
+    enabled = false
+    size = 38
 
     [shell.screenshot]
     confirm_region = true
@@ -397,16 +498,19 @@ telemetry_enabled = true
 
     [shell.shadow]
     alpha = 0.99999997764825821
-    direction = "center"
+    direction = "down"
 
     [shell.window_switcher]
     mru = true
     style = "icons"
 
+[system.monitor]
+gpu_poll_seconds = 3
+
 [theme]
-builtin = "Tokyo-Night"
+builtin = "Nord"
 community_palette = "Tokyo Night Storm"
-custom_palette = "marisa-blue"
+custom_palette = "693509-fs"
 mode = "dark"
 source = "wallpaper"
 terminal_colors = "standard"
@@ -419,6 +523,7 @@ wallpaper_scheme = "m3-fruit-salad"
         "pywalfox",
         "discord",
         "telegram",
+        "blender",
         "neovim",
         "obsidian",
         "vscode",
@@ -497,11 +602,14 @@ font_scale = 1.1699999999999999
 show_cpu_percent = true
 type = "dotnetrob/cat:cat"
 
+    [widget.cat.actions]
+    left = "panel-toggle control-center system"
+
 [widget.clipboard]
 enabled = false
 
 [widget.control-center]
-glyph = "brand-snowflake"
+glyph = "snowflake"
 
 [widget.current]
 type = "thaer99ob/default-apps:current"
@@ -517,13 +625,15 @@ type = "custom_button"
 [widget.launcher]
 capsule_border_width = 0.5
 capsule_padding = 5
+glyph = "grid-dots"
 
 [widget.launcher_2]
 type = "alexander/game-launcher:launcher"
 
 [widget.media]
+art_size = 26
 hide_when_no_media = true
-max_length = 138
+max_length = 124
 title_scroll = "always"
 
 [widget.network]
@@ -537,7 +647,7 @@ type = "aristides/udiskie:status"
 
 [widget.taskbar]
 group_by_workspace = true
-group_single_icon_per_app = false
+group_single_icon_per_app = true
 hide_empty_workspaces = false
 icon_scale = 1.2000000000000002
 show_active_indicator = false

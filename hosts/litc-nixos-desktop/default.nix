@@ -56,8 +56,8 @@
   ];
 
   boot.kernelParams = [
-  # "nvidia-drm.modeset=1"
-  # "nvidia-drm.fbdev=1"
+    # "nvidia-drm.modeset=1"
+    # "nvidia-drm.fbdev=1"
   ];
 
   # Переменные окружения для Wayland / Niri
@@ -137,6 +137,14 @@
       appearance.wallpaper.blur = 0.5;
     };
   };
+
+  boot.zswap.enable = lib.mkForce false;
+  swapDevices = lib.mkForce [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
   # Дополнительные настройки Home Manager для хоста litc-nixos-desktop
   home-manager.users.litc = import ./home;

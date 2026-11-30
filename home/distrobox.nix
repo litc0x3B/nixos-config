@@ -29,6 +29,8 @@ in
         let
           packages = [
             "reflector"
+            "base-devel"
+            "git"
             "yay"
             "yazi"
             "neovim"

@@ -7,14 +7,12 @@
 
 local MAX_ROWS  = 20          -- clickable server rows
 local MAX_PRE   = 8           -- preset toggles
-local MAX_RULE  = 20          -- custom rule rows
 local MAX_SUB   = 12          -- subscription rows
 local nonce     = 0
 
 local view      = "main"
 local slotIds   = {}          -- server row slot -> id
 local presetKeys = {}         -- preset slot -> key
-local ruleIds   = {}          -- rule slot -> id
 
 -- editor form
 local form      = {}
@@ -452,11 +450,8 @@ local function rulesView()
   end
 
   local ruleRows = {}
-  ruleIds = {}
-  for i, r in ipairs(rules) do
-    local slot = i - 1
-    if slot >= MAX_RULE then break end
-    ruleIds[slot] = r.id
+  for _, r in ipairs(rules) do
+    local ruleId = r.id
     ruleRows[#ruleRows + 1] = ui.row({ gap = 6, align = "center" }, {
       ui.glyph({ name = r.type == "block" and "ban" or (r.type == "direct" and "arrow-right" or "shield"),
                  color = r.type == "block" and T.danger or T.muted }),
@@ -464,7 +459,9 @@ local function rulesView()
         ui.label({ text = r.pattern or "", fontSize = 13 }),
         ui.label({ text = r.type or "", fontSize = 10, color = T.muted }),
       }),
-      ui.button({ glyph = "x", variant = "ghost", onClick = "onRuleDel" .. tostring(slot) }),
+      ui.button({ glyph = "x", variant = "ghost", onClick = function()
+        if ruleId then send("RemoveRoutingRule", { ruleId }) end
+      end }),
     })
   end
   if #ruleRows == 0 then
@@ -769,9 +766,6 @@ end
 local function onPresetAt(slot, value)
   local key = presetKeys[slot]; if key then send("TogglePreset", { key, value == "true" }) end
 end
-local function onRuleDelAt(slot)
-  local id = ruleIds[slot]; if id then send("RemoveRoutingRule", { id }) end
-end
 
 -- ── subscription handlers ───────────────────────────────────────
 function onSubUrl(v) subForm.url = v end
@@ -873,27 +867,6 @@ function onPreset4(v) onPresetAt(4, v) end
 function onPreset5(v) onPresetAt(5, v) end
 function onPreset6(v) onPresetAt(6, v) end
 function onPreset7(v) onPresetAt(7, v) end
-
-function onRuleDel0()  onRuleDelAt(0)  end
-function onRuleDel1()  onRuleDelAt(1)  end
-function onRuleDel2()  onRuleDelAt(2)  end
-function onRuleDel3()  onRuleDelAt(3)  end
-function onRuleDel4()  onRuleDelAt(4)  end
-function onRuleDel5()  onRuleDelAt(5)  end
-function onRuleDel6()  onRuleDelAt(6)  end
-function onRuleDel7()  onRuleDelAt(7)  end
-function onRuleDel8()  onRuleDelAt(8)  end
-function onRuleDel9()  onRuleDelAt(9)  end
-function onRuleDel10() onRuleDelAt(10) end
-function onRuleDel11() onRuleDelAt(11) end
-function onRuleDel12() onRuleDelAt(12) end
-function onRuleDel13() onRuleDelAt(13) end
-function onRuleDel14() onRuleDelAt(14) end
-function onRuleDel15() onRuleDelAt(15) end
-function onRuleDel16() onRuleDelAt(16) end
-function onRuleDel17() onRuleDelAt(17) end
-function onRuleDel18() onRuleDelAt(18) end
-function onRuleDel19() onRuleDelAt(19) end
 
 function onSubUpd0()  onSubUpdAt(0)  end
 function onSubUpd1()  onSubUpdAt(1)  end

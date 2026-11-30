@@ -12,7 +12,5 @@
   "clashApiPort": 11089,
   "showPingInBar": true,
   "showTrafficInBar": false,
-  "activePresets": [
-    "ru"
-  ]
+  "activePresets": []
 }
