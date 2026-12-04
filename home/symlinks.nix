@@ -24,6 +24,7 @@ in
     "niri/window-rules.kdl"
     "kitty/kitty.conf"
     "noctalia/palettes/"
+    "umbriel/config.toml"
     # "micro/settings.json"
     # "micro/bindings.json"
     # { "noctalia/exported.toml" = "noctalia/tokyo-night-new-new-lmao.toml"; }

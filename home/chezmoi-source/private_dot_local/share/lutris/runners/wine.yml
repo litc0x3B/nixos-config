@@ -1,0 +1,10 @@
+system:
+  env:
+    PROTON_DISABLE_LSTEAMCLIENT: '1'
+wine:
+  Graphics: auto
+  overrides:
+    steam_api: n,b
+    steam_api64: n,b
+    winmm: n,b
+  version: ge-proton

@@ -4,6 +4,7 @@
 {
   imports = [
     ./misc.nix
+    ./programs.nix
     ./symlinks.nix
     ./packages.nix
     ./yazi.nix
@@ -14,5 +15,8 @@
     ./zed.nix
     ./flatpak.nix
     ./distrobox.nix
+    ./umbriel-helpers.nix
+    ./dev-packages.nix
+    ./appimages.nix
   ];
 }

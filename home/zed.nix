@@ -28,11 +28,6 @@ in
 {
   programs.zed-editor = {
     enable = true;
-    package = pkgs.zed-editor.fhsWithPackages (
-      pkgs: with pkgs; [
-        dotnet-sdk_10
-      ]
-    );
 
     extensions = [
       "nix"

@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unfree.url = "github:NixOS/nixpkgs/0d9e9b832d03ac387417e16ce1febf73b2e631e1";
 
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     recomplauncher = {
       url = "github:elripalda/RecompLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +21,11 @@
     # chromium-webapps.inputs.nixpkgs.follows = "nixpkgs";
     #
     app-manager.url = "github:kem-a/AppManager";
+
+    uruntime = {
+      url = "file+https://github.com/VHSgunzo/uruntime/releases/latest/download/uruntime-appimage-dwarfs-lite-x86_64";
+      flake = false;
+    };
 
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
@@ -108,6 +115,7 @@
         qtengine.nixosModules.default
         home-manager.nixosModules.home-manager
         inputs.noctalia.nixosModules.default
+        inputs.umbriel.nixosModules.default
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
@@ -118,6 +126,7 @@
             nix-index-database.homeModules.default
             rc-sync.homeManagerModules.default
             nix-flatpak.homeManagerModules.nix-flatpak
+            inputs.umbriel.homeModules.default
             # inputs.chromium-webapps.homeManagerModules.default
             { programs.nix-index-database.comma.enable = true; }
           ];

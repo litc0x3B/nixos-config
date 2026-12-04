@@ -6,8 +6,10 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
 
 - `flake.nix` — Flake entrypoint (inputs, outputs, `mkHost` helper, and home-manager integration).
 - `configuration.nix` — Base system-level NixOS configuration shared across hosts.
+- `programs.nix` — System-level `programs.*` configuration imported by `configuration.nix`.
 - `non-nix-fixes.nix` — FHS compatibility mounts for fonts, themes, and icons (bindfs).
 - `fhs-compat.nix` — FHS compatibility (nix-ld, appimage-run with DwarFS support and shared libraries).
+- `v2rayn.nix` — Patched `v2rayn` package and `sing-box-tun` capability wrapper for passwordless TUN mode.
 - `disko-config.nix` — Declarative disk partitioning configuration (Disko).
 - `mac-style-plymouth/` — Custom Plymouth boot theme package (nixos-mac-style).
 - `hosts/` — Host-specific configurations:
@@ -20,10 +22,12 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
   - `home/symlinks.nix` — Symlinks configuration for user dotfiles (`~/.config/*`).
   - `home/zsh.nix` — Zsh shell and plugin configuration.
   - `home/env.nix` — Session environment variables
-  - `home/misc.nix` — Miscellaneous settings (git, fonts, etc.).
+  - `home/misc.nix` — Miscellaneous settings (GTK, cursor, services, desktop entries, etc.).
+  - `home/programs.nix` — User-level `programs.*` configuration (git, firefox, obsidian, btop, etc.).
   - `home/noctalia.nix` — Sets wallpaper image and dynamic host status for noctalia.
   - `home/wallpaper.png` — Wallpaper image used by noctalia module.
   - `home/kcolorscheme.colors` — KDE color scheme template for Noctalia & qtengine.
+  - `home/umbriel-theme.toml` — Custom Umbriel theme template for Noctalia (with panel & title bar alpha).
   - `home/yazi.nix` — Yazi file manager configuration.
   - `home/zed.nix` — Zed editor configuration via Home Manager.
   - `home/rclone-sync.nix` — Background cloud sync service via rclone.
@@ -33,7 +37,10 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
   - `home/recomplauncher-patched.nix` — Custom package derivation for RecompLauncher (bypasses NTFS/drive check).
   - `home/flatpak.nix` — Declarative Flatpak configuration via nix-flatpak.
   - `home/distrobox.nix` — Distrobox configuration and declarative container management.
-  - `home/config/` — Dotfiles and application configurations (niri, noctalia, kitty, zed, micro).
+  - `home/umbriel-helpers.nix` — Packaged `umbriel-layout-menu` and `umbriel-window-toggle` helper scripts for Umbriel.
+  - `home/appimages.nix` — Declarative AppImage packages via `mkAppImage` (`appimageTools.wrapType2`).
+  - `home/appimage-desktop-extract.py` — Build-time Python helper extracting and patching `.desktop` entries and icons from AppImages.
+  - `home/config/` — Dotfiles and application configurations (niri, noctalia, kitty, zed, micro, umbriel).
   - `home/noctalia-plugins/ruh-vpn` — Local version of Noctalia ruh-vpn plugin with custom fixes.
 
 

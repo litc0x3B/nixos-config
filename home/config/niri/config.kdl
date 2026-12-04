@@ -1,4 +1,3 @@
-include optional=true "noctalia.kdl"
 
 spawn-at-startup "noctalia"
 spawn-at-startup "sh" "-c" "niri-window-pin -rules ~/.config/niri/pin-rules.json"

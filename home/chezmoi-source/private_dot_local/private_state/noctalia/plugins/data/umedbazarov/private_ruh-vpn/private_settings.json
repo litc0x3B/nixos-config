@@ -1,6 +1,6 @@
 {
   "activeServerId": "b53b52e58039",
-  "mode": "rules",
+  "mode": "global",
   "proxyMode": "tun",
   "autoStart": false,
   "rulesPort": 11081,
@@ -12,5 +12,7 @@
   "clashApiPort": 11089,
   "showPingInBar": true,
   "showTrafficInBar": false,
-  "activePresets": []
+  "activePresets": [
+    "ru"
+  ]
 }

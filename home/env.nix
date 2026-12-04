@@ -5,7 +5,9 @@
     EDITOR = "nvim";
     SUDO_EDITOR = EDITOR;
     # PROTON_ENABLE_WAYLAND = 1;
-    PROTON_USE_XALIA=0;
+    #
+    # Black square on xwayland-satellite
+    # PROTON_USE_XALIA=0;
   };
 
 }

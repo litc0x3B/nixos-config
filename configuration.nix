@@ -14,6 +14,8 @@
   imports = [
     ./non-nix-fixes.nix
     ./fhs-compat.nix
+    ./programs.nix
+    # ./v2rayn.nix
   ];
 
   # Настройки загрузчика (bootloader) перенесены в hosts/<hostName>/default.nix
@@ -77,7 +79,6 @@
       tree
     ];
   };
-  programs.zsh.enable = true;
 
   environment.variables = {
     # SUDO_EDITOR = "geany";
@@ -94,15 +95,36 @@
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
   };
 
-  # programs.firefox.enable = true;
-
   nixpkgs.overlays = [
     inputs.nur.overlays.default
-    (final: prev: {
-      niri-window-pin = inputs.niri-utils.packages.${prev.stdenv.hostPlatform.system}.niri-window-pin;
-    })
+    (
+      final: prev:
+      let
+        mkExtraPkgs =
+          flakeInput:
+          import flakeInput {
+            system = prev.stdenv.hostPlatform.system;
+            config = { inherit (prev.config) allowUnfree; };
+          };
+      in
+      {
+        niri-window-pin = inputs.niri-utils.packages.${prev.stdenv.hostPlatform.system}.niri-window-pin;
+        unfree = mkExtraPkgs inputs.nixpkgs-unfree;
+        agy = mkExtraPkgs inputs.nixpkgs-agy;
+      }
+    )
     inputs.rc-sync.overlays.default
     inputs.nix-alien.overlays.default
+    (final: prev: {
+      antigravity-cli = (final.callPackage ./agy-patched.nix {
+        pkgs = final.agy;
+        agypatch = inputs.agypatch;
+      });
+      antigravity-hub = (final.callPackage ./agy-hub-patched.nix {
+        pkgs = final.agy;
+        agypatch = inputs.agypatch;
+      });
+    })
   ];
 
   # List packages installed	 in system profile.
@@ -120,7 +142,7 @@
 
     git
     xeyes # xserver test utility
-    xwayland-satellite
+    # xwayland-satellite
     nixd # nix lsp
     nixfmt # nix code formatter
     btop
@@ -137,11 +159,6 @@
     # kdePackages.kate
     kdePackages.breeze
   ];
-
-  programs.cdemu = {
-    enable = true;
-    gui = true;
-  };
 
   # services.tumbler.enable = true;
 
@@ -165,16 +182,6 @@
 
   services.envfs.enable = true;
 
-  programs.fuse.enable = true;
-
-  programs.nh = {
-    enable = true;
-    clean = {
-      enable = true;
-      extraArgs = "--keep-since 4d --keep 3 --optimise";
-    };
-    flake = "/home/litc/Nixos";
-  };
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = [ "docker.io" ];
   };
@@ -197,14 +204,6 @@
     ];
   };
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
@@ -218,9 +217,6 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   networking.firewall.enable = false;
-
-  programs.niri.enable = true;
-  # programs.dms-shell.enable = true;
 
   # Display Manager / Greeter (по умолчанию Noctalia Greeter)
   services.displayManager.noctalia-greeter = {
@@ -259,11 +255,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.nautilus-open-any-terminal = {
-    enable = true;
-    terminal = "kitty";
-  };
-
   swapDevices = [
     {
       device = "/var/lib/swapfile";
@@ -273,38 +264,12 @@
 
   boot.zswap.enable = true;
 
-  programs.qtengine = {
-    enable = true;
-    config = {
-      theme = {
-        colorScheme = "/home/litc/.local/share/color-schemes/noctalia.colors";
-        iconTheme = config.home-manager.users.litc.gtk.iconTheme.name;
-        style = "breeze";
-      };
-      misc = {
-        singleClickActivate = false;
-        menusHaveIcons = true;
-        shortcutsForContextMenus = true;
-      };
-    };
-  };
-
-  programs.steam.enable = true;
-  # programs.craftapps = {
-  #   enable = true;
-  #   apps.pdfcraft.enable = true;
-  #   apps.wordcraft.enable = true;
-  #   apps.photocraft.enable = true;
-  # };
-
   documentation = {
     nixos.enable = false;
     man.enable = true;
     info.enable = false;
     doc.enable = false;
   };
-
-  programs.localsend.enable = true;
 
   boot = {
     plymouth = {
@@ -337,20 +302,32 @@
     user.settings.Manager.DefaultTimeoutStopSec = "10s";
   };
 
-  programs.noctalia = {
-    enable = true;
-
-    # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
-    recommendedServices.enable = true;
-  };
-
-  programs.dconf.enable = true;
   # hardware.graphics.enable32Bit = true;
-  #
-  # programs.amnezia-vpn = {
-  #   enable = true;
-  #   package = pkgs.amnezia-vpn;
-  # };
+
+  xdg.portal = {
+    xdgOpenUsePortal = false;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gnome
+    ];
+    config = {
+      umbriel = {
+        default = [
+          "umbriel"
+          "gtk"
+        ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
+        "org.freedesktop.impl.portal.AppChooser" = [ "gtk" ];
+      };
+      common = {
+        default = [
+          "gnome"
+          "gtk"
+        ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
+        "org.freedesktop.impl.portal.AppChooser" = [ "gtk" ];
+      };
+    };
+  };
 
   system.stateVersion = "26.05"; # DO NOT CHANGE THIS!
 

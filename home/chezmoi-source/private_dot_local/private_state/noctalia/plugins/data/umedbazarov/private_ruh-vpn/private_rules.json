@@ -36,12 +36,6 @@
     "pattern": "*.cloudconvert.com"
   },
   {
-    "id": "55529876175b",
-    "enabled": true,
-    "type": "force-proxy",
-    "pattern": "*.2ip.io"
-  },
-  {
     "id": "e8295950d0d9",
     "enabled": true,
     "type": "force-proxy",

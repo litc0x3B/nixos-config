@@ -20,9 +20,12 @@ let
   };
 in
 {
-  xdg.configFile = mkLinks "" [
-    { "niri/host-overrides.kdl" = "niri.kdl"; }
-  ];
+
+  imports = [./autostart-fixes.nix];
+  xdg.configFile =
+    mkLinks "" [
+      { "niri/host-overrides.kdl" = "niri.kdl"; }
+    ];
 
   services.rc-sync.settings.mappings = {
     gd-loli-full = {
@@ -42,7 +45,6 @@ in
   home.file."Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Downloads";
   home.file."Music".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Music";
   home.file."Videos".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage/Videos";
-
 
   home.activation = {
     myActivationAction = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
