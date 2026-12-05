@@ -28,20 +28,23 @@ start = [ "launcher", "taskbar_3", "workspaces", "taskbar-laptop" ]
 thickness = 41
 
 [bar.default]
-background_opacity = 0.0
+background_opacity = 0.96999997831881046
 border_width = 0.0
 capsule_opacity = 0.95999997854232788
-capsule_radius = 38
-capsule_thickness = 0.99999998137354851
-center = [ "group:g3", "group:g5", "group:g7" ]
+capsule_radius = 13
+capsule_thickness = 0.70999998785555363
+center = [ "group:g3", "media-laptop" ]
+color = "primary"
 enabled = true
-margin_edge = 5
-margin_ends = 0
-padding = 8
+font_family = "FiraCode Nerd Font Mono Med"
+font_scale = 0.9499999862164259
+margin_edge = 0
+margin_ends = "5%"
+padding = 10
 panel_overlap = 0
-radius = 0
-shadow = false
-thickness = 40
+radius_top_left = 0
+radius_top_right = 0
+thickness = 45
 
     [[bar.default.capsule_group]]
     accordion = true
@@ -70,12 +73,13 @@ thickness = 40
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
-    border = "outline_variant"
+    border = ""
     border_width = 0.5
     enabled = true
-    fill = "surface_container"
+    fill = "primary"
+    foreground = "on_primary"
     id = "g3"
-    members = [ "cat", "ram" ]
+    members = [ "control-center", "ram", "cpu", "audio_visualizer" ]
     opacity = 0.94999998807907104
     padding = 6.0
 
@@ -86,21 +90,10 @@ thickness = 40
     border_width = 0.5
     enabled = true
     fill = "surface_container"
+    foreground = "on_surface"
     id = "g4"
     members = [ "tray_group_icon", "tray" ]
     opacity = 0.94999998807907104
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border = "outline_variant"
-    border_width = 0.5
-    enabled = true
-    fill = "surface_container"
-    id = "g5"
-    members = [ "audio_visualizer", "media" ]
-    opacity = 0.91999995708465576
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -116,18 +109,6 @@ thickness = 40
     padding = 6.0
 
     [[bar.default.capsule_group]]
-    accordion = true
-    accordion_direction = "end"
-    border = "outline_variant"
-    border_width = 0.5
-    enabled = false
-    fill = "surface_container"
-    id = "g7"
-    members = [ "group_icon", "launcher_2", "widget_5", "vpn_widget", "toggle_2", "bar", "bar_2", "status" ]
-    opacity = 0.91999995708465576
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
     border = "outline_variant"
@@ -135,12 +116,11 @@ thickness = 40
     enabled = true
     fill = "surface_container"
     id = "g8"
-    members = [ "status_2", "notifications", "keyboard_layout", "clock", "control-center" ]
+    members = [ "status_2", "notifications", "keyboard_layout", "clock" ]
     opacity = 0.94999998807907104
     padding = 6.0
 
 [desktop_widgets]
-enabled = false
 schema_version = 2
 widget_order = [
     "desktop-widget-0000000000000001",
@@ -150,14 +130,14 @@ widget_order = [
 ]
 
     [desktop_widgets.grid]
-    cell_size = 8
+    cell_size = 16
     major_interval = 4
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 320.0
     box_width = 336.0
-    cx = 179.0
+    cx = 187.0
     cy = 224.0
     output = "eDP-1"
     placement_height = 768.0
@@ -167,8 +147,9 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = true
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.95000000000000007
         background_padding = 8
+        background_radius = 20
         bands = 48
         centered = false
         color_2 = "secondary"
@@ -180,10 +161,11 @@ widget_order = [
         show_when_idle = false
 
     [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 320.0
+    box_height = 264.0
     box_width = 768.0
-    cx = 1211.0
+    cx = 1239.0
     cy = 384.0
+    enabled = false
     flip_x = true
     output = "eDP-1"
     placement_height = 768.0
@@ -205,10 +187,10 @@ widget_order = [
         show_when_idle = false
 
     [desktop_widgets.widget.desktop-widget-0000000000000003]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 79.0
-    cy = 440.0
+    box_height = 136.0
+    box_width = 160.0
+    cx = 107.0
+    cy = 468.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -217,21 +199,23 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = true
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.95000000000000007
+        background_radius = 20
         bands = 48
         centered = false
         color_2 = "secondary"
         mirrored = true
         reversed = false
+        shadow = false
+        show_forecast = true
         show_wave = false
         show_when_idle = false
 
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 176.0
     box_width = 320.0
-    cx = 435.0
+    cx = 443.0
     cy = 224.0
-    enabled = false
     flip_x = true
     output = "eDP-1"
     placement_height = 768.0
@@ -260,7 +244,6 @@ margin_edge = 4
 pinned = [ "firefox", "code", "kitty", "dev.zed.Zed", "org.gnome.Nautilus" ]
 radius = 33
 reserve_space = false
-shadow = false
 smart_auto_hide = true
 
 [lockscreen_widgets]
@@ -437,29 +420,30 @@ enabled = [
 ]
 
 [shell]
-corner_radius_scale = 2.0
-popup_shadows = false
+corner_radius_scale = 1.5000000223517418
 
     [shell.panel]
     open_near_click_session = true
     session_position = "auto"
-    shadow = false
     transparency_mode = "solid"
+
+    [shell.shadow]
+    alpha = 0.40999999083578587
 
 [theme]
 custom_palette = "marisa-blue"
-mode = "dark"
+mode = "light"
 source = "wallpaper"
-wallpaper_scheme = "m3-fruit-salad"
+wallpaper_scheme = "m3-tonal-spot"
 
 [wallpaper.default]
-path = "/home/litc/Pictures/Wallpapers/693509.png"
+path = "/home/litc/Pictures/Wallpapers/740164.png"
 
 [wallpaper.last]
-path = "/home/litc/Pictures/Wallpapers/693509.png"
+path = "/home/litc/Pictures/Wallpapers/740164.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/litc/Pictures/Wallpapers/693509.png"
+path = "/home/litc/Pictures/Wallpapers/740164.png"
 
 [[wallpaper.favorite]]
 community_palette = "Tokyo Night Storm"
@@ -485,6 +469,13 @@ path = "/home/litc/Pictures/Wallpapers/740164.png"
 theme_mode = "light"
 wallpaper_scheme = "m3-tonal-spot"
 
+[widget.audio_visualizer]
+color_1 = "on_primary"
+color_2 = "on_primary"
+
+[widget.cpu]
+highlight_color = "on_primary"
+
 [widget.keyboard_layout]
 show_glyph = false
 
@@ -493,8 +484,23 @@ art_size = 29
 max_length = 108
 show_progress = true
 
+[widget.media-laptop]
+max_length = 102
+min_length = 82
+rotate_album_art = true
+title_scroll = "always"
+type = "media"
+
+[widget.ram]
+color = "on_primary"
+highlight_color = "on_primary"
+icon_color = "on_primary"
+
 [widget.status_2]
 hide_when_empty = true
+
+[widget.taskbar]
+capsule_fill = "surface_container"
 
 [widget.taskbar-laptop]
 group_by_workspace = true

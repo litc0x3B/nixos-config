@@ -1,11 +1,11 @@
 [layout]
-gap = 3
+gap = 5
 
 [layout.struts]
-top = 2 # Дополнительный отступ от верхнего края (в логических пикселях)
-bottom = 0
-left = 0
-right = 0
+top = 7 # Дополнительный отступ от верхнего края (в логических пикселях)
+bottom = 7
+left = 7
+right = 7
 
 [[window_rule]]
 blur = true
@@ -18,7 +18,7 @@ blur_optimized = false
 corner_radius = 20
 
 [appearance]
-border_width = 1
+border_width = 2
 
 [appearance.blur]
 radius = 8
