@@ -28,7 +28,7 @@ in
   gtk = {
     iconTheme = {
       package = lib.mkForce (pkgs.tela-icon-theme);
-      name = lib.mkForce "Tela-blue-light";
+      name = lib.mkForce "Tela-purple-light";
     };
   };
 
