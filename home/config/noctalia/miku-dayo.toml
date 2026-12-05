@@ -4,16 +4,48 @@ palette_source = "wallpaper"
 [audio]
 enable_overdrive = true
 enable_sounds = true
-sound_volume = 0.19999999552965164
+sound_volume = 0.12999999709427357
 
 [backdrop]
 enabled = true
 
 [bar]
-order = [ "default" ]
+order = [ "default", "bar2" ]
+
+    [bar.bar2]
+    background_opacity = 0.79999998211860657
+    capsule_thickness = 0.86999998427927494
+    center = [ "bar_3", "workspaces", "bar_4" ]
+    concave_edge_corners = false
+    enabled = true
+    end = [
+        "media",
+        "tray",
+        "status_3",
+        "wallpaper",
+        "wallhaven_2",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "volume",
+        "brightness",
+        "battery",
+        "keyboard_layout",
+        "clock",
+        "control-center",
+        "session"
+    ]
+    margin_edge = 4
+    margin_ends = 3
+    position = "bottom"
+    radius = 22
+    scale = 1.1500000096857548
+    start = [ "launcher", "taskbar_3" ]
+    thickness = 48
 
     [bar.default]
-    background_opacity = 0.81999998167157173
+    background_opacity = 0.79999998211860657
     border_width = 0.5
     capsule = true
     capsule_border = "outline_variant"
@@ -21,10 +53,11 @@ order = [ "default" ]
     capsule_opacity = 0.99999997764825821
     center = [ "group:g3", "group:g5", "status_2", "group:g7" ]
     concave_edge_corners = false
+    enabled = false
     end = [ "group:g4", "group:g6", "group:g2", "group:g8", "session" ]
     font_family = "FiraCode Nerd Font Med"
     margin_edge = 6
-    margin_ends = 9
+    margin_ends = 7
     radius = 20
     start = [ "launcher", "group:g1", "taskbar" ]
     thickness = 47
@@ -150,19 +183,20 @@ widget_order = [
     "desktop-widget-0000000000000002",
     "desktop-widget-0000000000000003",
     "desktop-widget-0000000000000004",
-    "desktop-widget-0000000000000005"
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006"
 ]
 
     [desktop_widgets.grid]
-    cell_size = 16
+    cell_size = 8
     major_interval = 4
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 512.0
-    box_width = 1920.0
+    box_width = 1864.0
     cx = 960.0
-    cy = 824.0
+    cy = 772.0
     output = "DVI-D-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -182,8 +216,8 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 336.0
     box_width = 352.0
-    cx = 176.0
-    cy = 236.0
+    cx = 192.0
+    cy = 180.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -198,9 +232,9 @@ widget_order = [
 
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 512.0
-    box_width = 1920.0
+    box_width = 1872.0
     cx = 960.0
-    cy = 824.0
+    cy = 772.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -221,7 +255,7 @@ widget_order = [
     box_height = 80.0
     box_width = 160.0
     cx = 96.0
-    cy = 588.0
+    cy = 540.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -231,17 +265,28 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000005]
     box_height = 128.0
     box_width = 320.0
-    cx = 160.0
-    cy = 476.0
+    cx = 176.0
+    cy = 428.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
     type = "media_player"
 
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 236.0
+    cy = 252.5
+    output = "DVI-D-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "yahya637/process-monitor:desktop"
+
 [dock]
 active_opacity = 0.98999997787177563
-background_opacity = 0.81999998167157173
+background_opacity = 0.99999997764825821
 border_width = 0.5
 concave_edge_corners = false
 enabled = false
@@ -251,9 +296,9 @@ launcher_position = "start"
 margin_edge = 6
 pinned = [ "firefox", "org.gnome.Nautilus", "kitty", "dev.zed.Zed", "vesktop" ]
 radius = 32
-reserve_space = false
+reserve_space = true
 show_dots = true
-smart_auto_hide = true
+smart_auto_hide = false
 
 [keybinds]
 down = [ "Down", "Ctrl+n" ]
@@ -388,16 +433,20 @@ widget_order = [
         show_when_idle = false
 
 [notification]
-background_opacity = 0.85999998077750206
+background_opacity = 0.79999998211860657
+border_width = 1.5
+offset_x = 6
+position = "bottom_right"
 
 [osd]
-background_opacity = 0.87999998033046722
+background_opacity = 0.79999998211860657
 
 [plugin_settings."aabidk20/yt-music"]
 mini_open_near_click = true
 
 [plugin_settings."aristides/udiskie"]
 file_manager_cmd = "xdg-open"
+manager_open_near_click = true
 
 [plugin_settings."dotnetrob/cat"]
 panel_placement = "floating"
@@ -410,7 +459,11 @@ nixos_configuration = "litc-nixos-desktop"
 [plugin_settings."noctalia/translator"]
 target_lang = "ru"
 
+[plugin_settings."noctalia/umbriel-companion"]
+panel_placement = "floating"
+
 [plugin_settings."noctalia/wallhaven"]
+api_key = "rj0McSuKetdIClHhl7En4BU1Vf2lEyd5"
 browser_open_near_click = true
 browser_placement = "floating"
 download_dir = "/home/litc/Pictures/Wallpapers/Wallheaven"
@@ -438,6 +491,9 @@ auto_start = true
 vpn_panel_placement = "floating"
 vpn_panel_position = "top_center"
 
+[plugin_settings."yahya637/process-monitor"]
+panel_placement = "floating"
+
 [plugins]
 auto_update = "all"
 enabled = [
@@ -449,7 +505,8 @@ enabled = [
     "notfinaldev/web-search",
     "noctalia/translator",
     "aristides/udiskie",
-    "tadomika_ari/w-engine"
+    "yahya637/process-monitor",
+    "noctalia/umbriel-companion"
 ]
 
 [shell]
@@ -463,6 +520,7 @@ niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 popup_borders = true
 telemetry_enabled = true
+umbriel_audio_provider_enabled = true
 
     [shell.greeter_sync]
     auto_sync = true
@@ -482,7 +540,10 @@ telemetry_enabled = true
     control_center_placement = "floating"
     floating_offset = 4
     open_near_click_control_center = true
+    open_near_click_launcher = true
     open_near_click_wallpaper = true
+    session_placement = "floating"
+    session_position = "bottom_right"
     transparency_mode = "soft"
     wallpaper_placement = "floating"
 
@@ -496,13 +557,16 @@ telemetry_enabled = true
     region_dim_opacity = 0.65999998524785042
     remember_last_region = false
 
+    [shell.session]
+    grid = true
+
     [shell.shadow]
     alpha = 0.99999997764825821
     direction = "down"
 
     [shell.window_switcher]
     mru = true
-    style = "icons"
+    style = "grid"
 
 [system.monitor]
 gpu_poll_seconds = 3
@@ -517,7 +581,7 @@ terminal_colors = "standard"
 wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty", "niri", "qt" ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty" ]
     community_ids = [
         "antigravity",
         "pywalfox",
@@ -544,9 +608,14 @@ wallpaper_scheme = "m3-fruit-salad"
         input_path = "/home/litc/.local/state/noctalia/plugins/materialized/community/palette-creator/templates/live-snapshot.tpl"
         output_path = "/home/litc/.local/state/noctalia/plugin-data/kyle-palette-creator/live-snapshot.json"
 
+        [theme.templates.user.umbriel]
+        input_path = "/home/litc/Nixos/home/umbriel-theme.toml"
+        output_path = "/home/litc/.config/umbriel/noctalia-theme.toml"
+
 [wallpaper]
 directory = "/home/litc/Pictures/Wallpapers"
-transition_on_startup = false
+transition_duration = 1400
+transition_on_startup = true
 
     [wallpaper.default]
     path = "/home/litc/Pictures/Wallpapers/693509.png"
@@ -572,7 +641,7 @@ transition_on_startup = false
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/litc/Pictures/Wallpapers/sakuya_pixiv_cropped.jpg"
-    theme_mode = "light"
+    theme_mode = "dark"
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
@@ -595,6 +664,17 @@ type = "raycursive/niri-displays:bar"
 
 [widget.bar_2]
 type = "noctalia/wallpaper_depth:bar"
+
+[widget.bar_3]
+show_layout_name = true
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_4]
+display = "totals"
+enable_scroll = false
+show_temps = false
+show_vram = false
+type = "yahya637/process-monitor:bar"
 
 [widget.cat]
 cat_size = 32
@@ -645,22 +725,37 @@ type = "mindnbytes/nix-status:status"
 [widget.status_2]
 type = "aristides/udiskie:status"
 
+[widget.status_3]
+hide_when_empty = true
+type = "aristides/udiskie:status"
+
 [widget.taskbar]
 group_by_workspace = true
-group_single_icon_per_app = true
+group_single_icon_per_app = false
 hide_empty_workspaces = false
 icon_scale = 1.2000000000000002
 show_active_indicator = false
+show_running = false
 show_workspace_label = true
 workspace_group_capsule = true
 workspace_group_content = "icons"
 workspace_label_placement = "corner"
+
+[widget.taskbar_3]
+only_active_workspace = true
+show_all_outputs = true
+show_window_title = true
+taskbar_max_width = 600
+type = "taskbar"
 
 [widget.toggle]
 type = "decksters-lab/palette-creator:toggle"
 
 [widget.toggle_2]
 type = "decksters-lab/palette-creator:toggle"
+
+[widget.tray]
+icon_type = "symbolic"
 
 [widget.tray_group_icon]
 glyph = "chevron-left"
@@ -677,6 +772,10 @@ type = "tadomika_ari/w-engine:w-engine-widget"
 glyph = "cloud-download"
 type = "noctalia/wallhaven:wallhaven"
 
+[widget.wallhaven_2]
+glyph = "photo-down"
+type = "noctalia/wallhaven:wallhaven"
+
 [widget.widget]
 type = "aabidk20/yt-music:widget"
 
@@ -691,3 +790,6 @@ type = "weinguyen/procmon:widget"
 
 [widget.widget_5]
 type = "thepunkoff/pomodoro:widget"
+
+[widget.workspaces]
+max_label_chars = 5
