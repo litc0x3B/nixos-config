@@ -28,13 +28,14 @@ in
   gtk = {
     iconTheme = {
       package = lib.mkForce (pkgs.tela-icon-theme);
-      name = lib.mkForce "Tela-blue-dark";
+      name = lib.mkForce "Tela-purple-light";
     };
   };
 
   xdg.configFile = mkLinks "" [
     { "niri/host-overrides.kdl" = "niri.kdl"; }
     { "kitty/host-overrides.conf" = "kitty.conf"; }
+    { "umbriel/host-overrides.toml" = "umbriel.toml"; }
   ];
 
   xdg.stateFile = mkLinks "" [

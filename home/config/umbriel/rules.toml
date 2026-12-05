@@ -195,9 +195,9 @@ blur_popups = true
 # Panels, the dock, notifications and OSDs open over windows, so they blur the
 # live content behind them. The bar and desktop widgets sit on the wallpaper and
 # keep the cached wallpaper blur.
-[[layer_rule]]
-match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
-blur_optimized = false
+# [[layer_rule]]
+# match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+# blur_optimized = false
 
 # Darken the output below a launcher while it is visible:
 # [[layer_rule]]

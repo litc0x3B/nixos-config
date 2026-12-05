@@ -1,0 +1,24 @@
+[layout]
+gap = 5
+
+[layout.struts]
+top = 7 # Дополнительный отступ от верхнего края (в логических пикселях)
+bottom = 7
+left = 7
+right = 7
+
+[[window_rule]]
+blur = true
+blur_optimized = false
+
+[[layer_rule]]
+blur_optimized = false
+
+[[window_rule]]
+corner_radius = 20
+
+[appearance]
+border_width = 2
+
+[appearance.blur]
+radius = 8
