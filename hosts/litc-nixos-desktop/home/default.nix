@@ -25,6 +25,7 @@ in
   xdg.configFile =
     mkLinks "" [
       { "niri/host-overrides.kdl" = "niri.kdl"; }
+      { "umbriel/host-overrides.toml" = "umbriel.toml"; }
     ];
 
   services.rc-sync.settings.mappings = {
@@ -67,4 +68,8 @@ in
     # osu-lazer-bin
     # deadlock-mod-manager
   ];
+
+  programs.appinix = {
+    tags = ["desktop"];
+  };
 }

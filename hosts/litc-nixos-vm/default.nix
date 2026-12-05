@@ -2,7 +2,7 @@
 {
   imports = [
     inputs.disko.nixosModules.disko
-    ../../disko-config.nix
+    ../../system/disko-config.nix
     ./hardware-configuration.nix
   ];
 

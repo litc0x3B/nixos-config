@@ -7,6 +7,11 @@
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
+    appinix = {
+      url = "github:litc0x3B/appinix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     recomplauncher = {
       url = "github:elripalda/RecompLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -127,6 +132,7 @@
             rc-sync.homeManagerModules.default
             nix-flatpak.homeManagerModules.nix-flatpak
             inputs.umbriel.homeModules.default
+            inputs.appinix.homeModules.default
             # inputs.chromium-webapps.homeManagerModules.default
             { programs.nix-index-database.comma.enable = true; }
           ];

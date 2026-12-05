@@ -3,7 +3,9 @@
 }:
 {
   imports = [
-    ./misc.nix
+    ./theme.nix
+    ./services.nix
+    ./xdg.nix
     ./programs.nix
     ./symlinks.nix
     ./packages.nix
@@ -19,4 +21,16 @@
     ./dev-packages.nix
     ./appimages.nix
   ];
+
+  home.username = "litc";
+  home.homeDirectory = "/home/litc";
+
+  # Версия состояния Home Manager
+  home.stateVersion = "26.05";
+
+  manual = {
+    html.enable = false;
+    manpages.enable = false;
+    json.enable = false;
+  };
 }

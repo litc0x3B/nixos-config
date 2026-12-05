@@ -1,0 +1,32 @@
+# ==============================================================================
+# Input
+# Enable NumLock for the first physical keyboard; later devices inherit current locks.
+# https://docs.noctalia.dev/umbriel/input/
+#
+# [input]
+#
+[input.keyboard]
+numlock_toggle = true
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+#
+[input.focus]
+follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+follows_mouse_max_scroll = 0
+hover_raises = false # Hover focuses only; clicks and keybinds raise.
+
+# Confine touch input to one display.
+#
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
+
+# ==============================================================================
+# Global shortcut overrides use exact application and shortcut IDs.
+# An empty value disables a shortcut; new IDs still require physical approval.
+#
+# [global_shortcuts."org.example.App"]
+# "push-to-talk" = "Mod+Shift+M"
+# "toggle-overlay" = ""

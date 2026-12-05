@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -114,6 +115,7 @@ in
       target = obsidianVault.path;
     };
   };
+  home.file."${config.programs.obsidian.vaults.Vault.target}/.keep".text = "";
 
   programs.direnv = {
     enable = true;

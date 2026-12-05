@@ -10,4 +10,5 @@
     # PROTON_USE_XALIA=0;
   };
 
+  home.sessionPath = [ "$HOME/.local/bin" ];
 }

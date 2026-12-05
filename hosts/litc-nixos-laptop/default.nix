@@ -2,7 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../disko-config.nix
+    ../../system/disko-config.nix
     ./electron-overlay.nix
   ];
 

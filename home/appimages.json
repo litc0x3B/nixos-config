@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "apps": {
+    "live-translator": {
+      "version": "0.0.1",
+      "url": "https://github.com/jacknight/live-translator/releases/download/v0.0.1/live-translator-companion-0.0.1-linux-x86_64.AppImage",
+      "hash": "sha256:61f96b812c4eb26858cb56c8a3a318ccbfda98682422ed73e8d204be255a9ff4",
+      "source": {
+        "type": "github",
+        "repo": "jacknight/live-translator"
+      },
+      "tags": [
+        "desktop"
+      ]
+    },
+    "definer": {
+      "version": "0.5.2-definer-desktop-prod",
+      "url": "https://github.com/lumetrium/definer/releases/download/v0.5.2-definer-desktop-prod/Definer-0.5.2-linux-x64.AppImage",
+      "hash": "sha256-VW9fosZZ0e6+TUk+e2XFC5OaLDMBDe//NkUzsk1FESg=",
+      "tags": [
+        "desktop"
+      ],
+      "source": {
+        "type": "github",
+        "repo": "lumetrium/definer",
+        "assetUpdatedAt": "2026-11-22T18:52:23Z",
+        "assetDigest": "sha256:556f5fa2c659d1eebe4d493e7b65c50b939a2c33010defff364533b24d451128"
+      }
+    },
+    "osu": {
+      "version": "2026.1117.0-lazer",
+      "url": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.AppImage",
+      "hash": "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=",
+      "source": {
+        "type": "github",
+        "repo": "ppy/osu",
+        "assetUpdatedAt": "2026-11-17T08:21:11Z",
+        "assetDigest": "sha256:4ebbcb5b581c036f16785500af5c8d13ad1e6d93196fd36be8f245c2a0ea1d2d"
+      },
+      "tags": [
+        "desktop"
+      ]
+    }
+  }
+}

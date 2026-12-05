@@ -35,6 +35,26 @@
         "type": "github"
       }
     },
+    "appinix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796428409,
+        "narHash": "sha256-9cchQaF5wvHRppBpRWOevInZbgr6OlqQsRRVr6OCS7o=",
+        "owner": "litc0x3B",
+        "repo": "appinix",
+        "rev": "d701385358b0e6922fedb60fa4e5718c788b550b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "litc0x3B",
+        "repo": "appinix",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -471,6 +491,7 @@
       "inputs": {
         "agypatch": "agypatch",
         "app-manager": "app-manager",
+        "appinix": "appinix",
         "disko": "disko",
         "home-manager": "home-manager",
         "niri-utils": "niri-utils",
