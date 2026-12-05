@@ -47,4 +47,14 @@ in
     project_panel.indent_size = 12;
     project_panel.default_width = 120;
   };
+
+  my.noctalia.umbrielTheme.colors = {
+    background = "#{{colors.surface_container.default.hex_stripped}}F2";
+    insert_hint = "#{{colors.tertiary.default.hex_stripped}}F2";
+    overview.background_tint = "#{{colors.surface.default.hex_stripped}}F2";
+    title_bar = {
+      background = "#{{colors.surface_container.default.hex_stripped}}F2";
+      background_unfocused = "#{{colors.surface.default.hex_stripped}}F2";
+    };
+  };
 }

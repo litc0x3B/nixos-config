@@ -40,7 +40,7 @@
 
     iconTheme = {
       package = pkgs.tela-icon-theme;
-      name = "Tela-blue-light";
+      name = "Tela-blue-dark";
     };
 
     gtk3.extraConfig = {

@@ -33,10 +33,9 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
   - `home/zsh.nix` — Zsh shell and plugin configuration.
   - `home/env.nix` — Session environment variables and `home.sessionPath`.
   - `home/programs.nix` — User-level `programs.*` configuration (git, firefox, obsidian, btop, etc.).
-  - `home/noctalia.nix` — Sets wallpaper image and dynamic host status for noctalia.
+  - `home/noctalia.nix` — Noctalia config, `my.noctalia.umbrielTheme` attrset option, and dynamic host settings.
   - `home/wallpaper.png` — Wallpaper image used by noctalia module.
   - `home/kcolorscheme.colors` — KDE color scheme template for Noctalia & qtengine.
-  - `home/umbriel-theme.toml` — Custom Umbriel theme template for Noctalia (with panel & title bar alpha).
   - `home/yazi.nix` — Yazi file manager configuration.
   - `home/zed.nix` — Zed editor configuration via Home Manager.
   - `home/chezmoi.nix` — Chezmoi configuration for mutable/stateful dotfiles.

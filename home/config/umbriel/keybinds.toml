@@ -8,6 +8,7 @@
 
 # Applications, Noctalia and session
 "Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
 # "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Return" = { action = "spawn noctalia msg panel-toggle launcher \"/win \"", repeat = false }
@@ -109,7 +110,7 @@
 "Mod+BracketLeft" = "window-consume-or-expel-left"
 "Mod+BracketRight" = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
-# "Mod+Alt+T" = "layout-toggle-split"
+"Mod+Alt+T" = "layout-toggle-split"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"

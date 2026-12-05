@@ -9,7 +9,6 @@
 
 {
   imports = [
-    ./system/non-nix-fixes.nix
     ./system/fhs-compat.nix
     ./system/programs.nix
     # ./system/v2rayn.nix
@@ -18,6 +17,7 @@
     ./system/boot.nix
     ./system/desktop.nix
     ./system/virtualisation.nix
+    ./system/fhs-compat-share.nix
   ];
 
   # Настройки загрузчика (bootloader) перенесены в hosts/<hostName>/default.nix
@@ -54,8 +54,6 @@
     # Символ \u0007 (BEL) заставит терминал среагировать при появлении промпта:
     Defaults passprompt = "${builtins.fromJSON ''"\u0007"''}[sudo] password for %p: "
   '';
-
-  services.envfs.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;

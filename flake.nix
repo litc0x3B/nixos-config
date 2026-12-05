@@ -109,6 +109,7 @@
         hostHomePath = "hosts/${hostName}/home";
         fullHomePath = "${basePath}/${homePath}";
         fullHostHomePath = "${basePath}/${hostHomePath}";
+        commonLibs = import ./system/common-libs.nix;
         inherit hostName;
       };
 

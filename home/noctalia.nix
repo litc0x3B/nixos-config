@@ -3,34 +3,108 @@
   myConfig,
   config,
   pkgs,
+  lib,
   ...
 }:
+let
+  tomlFormat = pkgs.formats.toml { };
+  umbrielThemeFile = tomlFormat.generate "umbriel-theme.toml" config.my.noctalia.umbrielTheme;
+in
 {
-  xdg.configFile."noctalia/config.toml".text = ''
-    [include]
-    autoload = false
-    files = ["${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml"]
+  options.my.noctalia.umbrielTheme = lib.mkOption {
+    type = tomlFormat.type;
+    default = { };
+    description = "Noctalia template attrset for Umbriel theme generation.";
+  };
 
-    # [wallpaper.default]
-    # path = "${./wallpaper.png}"
+  config = {
+    my.noctalia.umbrielTheme = lib.mapAttrsRecursive (_: lib.mkDefault) {
+      colors = {
+        background = "#{{colors.surface_container.default.hex_stripped}}CC";
+        text_primary = "#{{colors.on_surface.default.hex_stripped}}FF";
+        text_muted = "#{{colors.on_surface_variant.default.hex_stripped}}FF";
+        accent_primary = "#{{colors.primary.default.hex_stripped}}FF";
+        accent_secondary = "#{{colors.secondary.default.hex_stripped}}FF";
+        warning = "#{{colors.tertiary.default.hex_stripped}}FF";
+        error = "#{{colors.error.default.hex_stripped}}FF";
+        insert_hint = "#{{colors.tertiary.default.hex_stripped}}80";
+        backdrop = "#{{colors.surface_variant.default.hex_stripped}}FF";
 
-    [plugin_settings."mindnbytes/nix-status"]
-    flake_dir = "${myConfig.basePath}"
-    nixos_configuration = "${osConfig.networking.hostName}"
+        border = {
+          focused = "#{{colors.primary.default.hex_stripped}}FF";
+          unfocused = "#{{colors.surface_variant.default.hex_stripped}}FF";
+          outer = "#{{colors.terminal_background.default.hex_stripped}}FF";
+        };
 
-    [theme.templates.user.kcolorscheme]
-    input_path = "${myConfig.fullHomePath}/kcolorscheme.colors"
-    output_path = "${config.home.homeDirectory}/.local/share/color-schemes/noctalia.colors"
+        overview = {
+          background_tint = "#{{colors.surface.default.hex_stripped}}88";
+          badge = "#{{colors.primary.default.hex_stripped}}FF";
+          workspace_background = "#{{colors.surface.default.hex_stripped}}FF";
+        };
 
-    [theme.templates.user.umbriel]
-    input_path = "${myConfig.fullHomePath}/umbriel-theme.toml"
-    output_path = "${config.home.homeDirectory}/.config/umbriel/noctalia-theme.toml"
+        tab_bar = {
+          background = "#{{colors.surface_container.default.hex_stripped}}FF";
+          text = "#{{colors.on_surface_variant.default.hex_stripped}}FF";
+          active = "#{{colors.primary.default.hex_stripped}}FF";
+          active_text = "#{{colors.on_primary.default.hex_stripped}}FF";
+          active_unfocused = "#{{colors.surface_variant.default.hex_stripped}}FF";
+          active_unfocused_text = "#{{colors.on_surface.default.hex_stripped}}FF";
+          urgent = "#{{colors.error.default.hex_stripped}}FF";
+          urgent_text = "#{{colors.on_error.default.hex_stripped}}FF";
+        };
 
-    [theme.templates.user.obsidian_extra]
-    input_path = "/home/litc/.local/state/noctalia/community-templates/obsidian/obsidian.css"
-    output_path = "/home/litc/Obsidian/Vault/.obsidian/snippets/noctalia.css"
+        title_bar = {
+          background = "#{{colors.surface_container.default.hex_stripped}}CC";
+          background_unfocused = "#{{colors.surface.default.hex_stripped}}CC";
+          text = "#{{colors.on_surface.default.hex_stripped}}FF";
+          text_unfocused = "#{{colors.on_surface_variant.default.hex_stripped}}FF";
+          close = "#{{colors.error.default.hex_stripped}}FF";
+          close_glyph = "#{{colors.on_error.default.hex_stripped}}FF";
+          close_glyph_hover = "#{{colors.on_errotomlFormat.generater.default.hex_stripped}}FF";
+          maximize = "#{{colors.primary.default.hex_stripped}}FF";
+          maximize_glyph = "#{{colors.on_primary.default.hex_stripped}}FF";
+          maximize_glyph_hover = "#{{colors.on_primary.default.hex_stripped}}FF";
+          minimize = "#{{colors.secondary.default.hex_stripped}}FF";
+          minimize_glyph = "#{{colors.on_secondary.default.hex_stripped}}FF";
+          minimize_glyph_hover = "#{{colors.on_secondary.default.hex_stripped}}FF";
+        };
+      };
 
-    [shell]
-    avatar_path = "${./lavenza-breakfast.jpg}"
-  '';
+      window_rule = [
+        {
+          match.is_scratchpad = true;
+          border_color_focused = "#{{colors.tertiary.default.hex_stripped}}FF";
+          border_color_unfocused = "#{{colors.tertiary_container.default.hex_stripped}}FF";
+        }
+      ];
+    };
+
+    xdg.configFile."noctalia/config.toml".text = ''
+      [include]
+      autoload = false
+      files = ["${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml"]
+
+      # [wallpaper.default]
+      # path = "${./wallpaper.png}"
+
+      [plugin_settings."mindnbytes/nix-status"]
+      flake_dir = "${myConfig.basePath}"
+      nixos_configuration = "${osConfig.networking.hostName}"
+
+      [theme.templates.user.kcolorscheme]
+      input_path = "${myConfig.fullHomePath}/kcolorscheme.colors"
+      output_path = "${config.home.homeDirectory}/.local/share/color-schemes/noctalia.colors"
+
+      [theme.templates.user.umbriel]
+      input_path = "${umbrielThemeFile}"
+      output_path = "${config.home.homeDirectory}/.config/umbriel/noctalia-theme.toml"
+
+      [theme.templates.user.obsidian_extra]
+      input_path = "/home/litc/.local/state/noctalia/community-templates/obsidian/obsidian.css"
+      output_path = "/home/litc/Obsidian/Vault/.obsidian/snippets/noctalia.css"
+
+      [shell]
+      avatar_path = "${./lavenza-breakfast.jpg}"
+    '';
+  };
 }

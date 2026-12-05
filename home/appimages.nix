@@ -4,7 +4,7 @@
     enable = true;
     manifestFile = ./appimages.json;
     manifestWritePath = "${myConfig.fullHomePath}/appimages.json";
-    defaultExtraPkgs = [pkgs.icu];
+    defaultExtraPkgs = myConfig.commonLibs pkgs;
 
     knownTags = [
       "common"

@@ -608,10 +608,6 @@ wallpaper_scheme = "m3-fruit-salad"
         input_path = "/home/litc/.local/state/noctalia/plugins/materialized/community/palette-creator/templates/live-snapshot.tpl"
         output_path = "/home/litc/.local/state/noctalia/plugin-data/kyle-palette-creator/live-snapshot.json"
 
-        [theme.templates.user.umbriel]
-        input_path = "/home/litc/Nixos/home/umbriel-theme.toml"
-        output_path = "/home/litc/.config/umbriel/noctalia-theme.toml"
-
 [wallpaper]
 directory = "/home/litc/Pictures/Wallpapers"
 transition_duration = 1400
