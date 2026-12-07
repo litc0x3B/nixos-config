@@ -75,6 +75,22 @@
         export MICRO_TRUECOLOR=1;
 
         zstyle ':completion:*:*' matcher-list 'm:{[:lower:]-}={[:upper:]_}' '+r:|[.]=**'
+
+        flake-update-except() {
+          if [[ $# -eq 0 ]]; then
+            echo "Usage: flake-update-except <input1> [input2 ...]"
+            return 1
+          fi
+          local ex_json
+          ex_json=$(printf '%s\n' "$@" | jq -R . | jq -s .)
+          local inputs
+          inputs=($(nix flake metadata --json | jq -r --argjson ex "$ex_json" '.locks.nodes.root.inputs | keys[] | select(. as $k | $ex | index($k) | not)'))
+          if [[ ''${#inputs[@]} -eq 0 ]]; then
+            echo "No inputs left to update."
+            return 1
+          fi
+          nix flake update "''${inputs[@]}"
+        }
       ''
       (lib.mkAfter ''
         if [[ -n "$CONTAINER_ID" ]]; then

@@ -3,6 +3,7 @@ let
   packages = pkgs: with pkgs; [
     dotnet-sdk_10
     # roslyn
+    podman-compose
     devenv
     uv
   ];

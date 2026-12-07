@@ -9,7 +9,7 @@
     dockerCompat = true;
     defaultNetwork.settings.dns_enabled = true;
     # dockerSocket.enable = true;
-    extraPackages = [pkgs.podman-compose];
+    # extraPackages = [pkgs.podman-compose];
   };
 
 

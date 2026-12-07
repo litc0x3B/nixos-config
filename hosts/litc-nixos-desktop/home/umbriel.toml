@@ -16,4 +16,4 @@ name = "STACKING"
 layout.mode = "stacking"
 
 [layout]
-mode = "master"
+mode = "scrolling"
