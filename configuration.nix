@@ -32,6 +32,10 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocales = [
+      "ru_RU.UTF-8/UTF-8"
+    ];
+
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.litc = {
@@ -39,7 +43,7 @@
     extraGroups = [
       "wheel"
       "cdrom"
-    ]; # Enable ‘sudo’ for the user.
+    ];
     shell = pkgs.zsh;
     initialPassword = "1234";
     packages = with pkgs; [

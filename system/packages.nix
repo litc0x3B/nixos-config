@@ -12,7 +12,7 @@
     nautilus-python # probably needed for open-any-terminal
     nautilus
     loupe
-    gnome-secrets
+    unstable.gnome-secrets
     ffmpegthumbnailer
     libheif
 

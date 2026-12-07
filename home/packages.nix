@@ -2,14 +2,14 @@
 {
   home.packages = with pkgs; [
     xdg-terminal-exec # what is that?
-    heroic
+    unstable.heroic
     # installed globally
     # noctalia
 
     # dorion  #discord client
-    (lutris.override {
-      lutris-unwrapped = lutris-unwrapped.overridePythonAttrs (old: {
-        dependencies = (old.dependencies or [ ]) ++ [ python3Packages.pefile ];
+    (unstable.lutris.override {
+      lutris-unwrapped = unstable.lutris-unwrapped.overridePythonAttrs (old: {
+        dependencies = (old.dependencies or [ ]) ++ [ unstable.python3Packages.pefile ];
       });
     })
     # cine # mpv based video player

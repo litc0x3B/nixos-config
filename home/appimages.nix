@@ -17,9 +17,6 @@
       definer = {
         mode = "wrapper";
       };
-      osu = {
-        # extraPkgs = [pkgs.icu];
-      };
     };
   };
 }

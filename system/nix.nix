@@ -26,6 +26,7 @@
         niri-window-pin = inputs.niri-utils.packages.${prev.stdenv.hostPlatform.system}.niri-window-pin;
         unfree = mkExtraPkgs inputs.nixpkgs-unfree;
         agy = mkExtraPkgs inputs.nixpkgs-agy;
+        unstable = mkExtraPkgs inputs.nixpkgs-unstable;
       }
     )
     inputs.rc-sync.overlays.default

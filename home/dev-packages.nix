@@ -14,6 +14,7 @@ in
     enable = true;
     # package = pkgs.vscode-fhsWithPackages packages;
     #
+    package = pkgs.unstable.vscode;
   };
 
   home.packages = packages pkgs;
