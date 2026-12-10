@@ -34,6 +34,7 @@ in
     packages = [
       "com.vysp3r.ProtonPlus"
       "com.github.tchx84.Flatseal"
+      # "page.codeberg.M23Snezhok.Vinyl"
       # "de.haeckerfelix.Fragments"
       # { appId = "xyz.lalaggi.semitone"; origin = "lalaggi-flatpak";  }
       # "io.bassi.Amberol"

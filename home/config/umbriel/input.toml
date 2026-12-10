@@ -17,6 +17,9 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 follows_mouse_max_scroll = 0
 hover_raises = false # Hover focuses only; clicks and keybinds raise.
 
+[input.cursor]
+follows_focus = true
+
 # Confine touch input to one display.
 #
 # [input.touch]

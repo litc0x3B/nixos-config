@@ -126,6 +126,7 @@ in
   programs.mpv = {
     enable = true;
     scripts = [ pkgs.mpvScripts.uosc ];
+    config = {screenshot-directory="~/Pictures/mpv"; };
   };
 
   programs.sda-qt6.enable = true;

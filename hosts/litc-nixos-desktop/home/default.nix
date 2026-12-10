@@ -32,6 +32,8 @@ in
     gd-loli-full = {
       path1 = "/mnt/storage/GoogleDriveLoli";
       path2 = "gd-loli:/";
+      allow_init_non_empty = false;
+      extra_flags_init = "--resync-mode path2";
     };
     sync.enabled = false;
     wallpaper.enabled = false;

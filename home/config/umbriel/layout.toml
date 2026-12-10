@@ -6,6 +6,7 @@
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
 mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+# new_exits_fullscreen = ["floating"] 
 extent_presets = [0.333, 0.5, 0.667]
 
 # What a tiled or stacking window's own maximize button does: "column" uses
