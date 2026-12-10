@@ -10,7 +10,7 @@
 
     appinix = {
       url = "github:litc0x3B/appinix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
 
     recomplauncher = {
@@ -38,11 +38,11 @@
     };
     nix-alien = {
       url = "github:thiagokokada/nix-alien";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
       url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -59,13 +59,9 @@
       # url = "git+file:///home/litc/Projects/rc-sync";
       # inputs.nixpkgs.follows = "nixpkgs";
     };
-    niri-utils = {
-      url = "github:lazaroofarrill/niri-utils";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     qtengine = {
       url = "github:kossLAN/qtengine";

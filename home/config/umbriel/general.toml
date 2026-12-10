@@ -40,3 +40,8 @@ nvidia_sync_workaround = false
 #
 # [screencast]
 # disable_dynamic_confirmation = true
+#
+[workspaces]
+back_and_forth = true
+empty_above = false
+cross_output_switch = "focus"

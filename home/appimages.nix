@@ -5,6 +5,7 @@
     manifestFile = ./appimages.json;
     manifestWritePath = "${myConfig.fullHomePath}/appimages.json";
     defaultExtraPkgs = myConfig.commonLibs pkgs;
+    defaultMode = "wrapper";
 
     knownTags = [
       "common"

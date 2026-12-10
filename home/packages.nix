@@ -16,7 +16,6 @@
     telegram-desktop
     file-roller
     rclone
-    obsidian
 
     #dependencies for youtube music noctalia plugin
     yt-dlp
@@ -114,5 +113,6 @@
     # gapless
     # amberol
     # semito
+    gthumb
   ];
 }

@@ -1,3 +1,7 @@
+[general]
+autostart = ["umbriel msg workspace-switch STACKING2", "umbriel msg workspace-switch STACKING1", "noctalia"]
+# "sleep 3 && definer --launch-at-startup"
+
 [output.DVI-D-1]
 # mode = "2560x1440@144"
 position = [1920, 0]
@@ -12,7 +16,15 @@ position = [1920, 0]
 position = [0, 0]
 
 [[workspace]]
-name = "STACKING"
+order = 1
+name = "STACKING1"
+home_output = "DVI-D-1"
+layout.mode = "stacking"
+
+[[workspace]]
+order = 1
+name = "STACKING2"
+home_output = "HDMI-A-1"
 layout.mode = "stacking"
 
 [layout]

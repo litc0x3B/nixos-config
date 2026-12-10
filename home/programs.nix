@@ -110,6 +110,7 @@ in
 
   programs.obsidian = {
     enable = true;
+    package = pkgs.unstable.obsidian;
     vaults."${obsidianVault.name}" = {
       enable = true;
       target = obsidianVault.path;
@@ -129,5 +130,8 @@ in
 
   programs.sda-qt6.enable = true;
 
-  programs.vesktop.enable = true;
+  programs.vesktop =
+  {
+    enable = true;
+  };
 }

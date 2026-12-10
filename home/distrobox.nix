@@ -19,6 +19,7 @@ in
 {
   programs.distrobox = {
     enable = true;
+    package = pkgs.unstable.distrobox;
 
     settings = {
       clean_path = 1;
@@ -86,31 +87,31 @@ in
           entry = true;
           exported_apps="code";
         };
-        appimages =
-          let
-            packages = [
-              "appmanager"
-            ];
-          in
-          {
-            additional_packages = "${builtins.concatStringsSep " " packages}";
-            include = "arch-base";
-            entry = true;
-            exported_apps="AppManager";
-            volume = [
-              "appimages-appimages:${config.home.homeDirectory}/Applications"
-              "appimages-desktops-entries:${config.home.homeDirectory}/.local/share/applications"
-              "appimages-bin:${config.home.homeDirectory}/.local/bin"
-              "appimages-appmanager-share:${config.home.homeDirectory}/.local/share/app-manager"
-            ];
-            pre_init_hooks = writeInitScript "appimages-pre" ''
-                          chown -R ${config.home.username}: \
-                              ${config.home.homeDirectory}/Applications \
-                              ${config.home.homeDirectory}/.local/share/applications \
-                              ${config.home.homeDirectory}/.local/bin \
-                              ${config.home.homeDirectory}/.local/share/app-manager \
-            '';
-          };
+        # appimages =
+        #   let
+        #     packages = [
+        #       "appmanager"
+        #     ];
+        #   in
+        #   {
+        #     additional_packages = "${builtins.concatStringsSep " " packages}";
+        #     include = "arch-base";
+        #     entry = true;
+        #     exported_apps="AppManager";
+        #     volume = [
+        #       "appimages-appimages:${config.home.homeDirectory}/Applications"
+        #       "appimages-desktops-entries:${config.home.homeDirectory}/.local/share/applications"
+        #       "appimages-bin:${config.home.homeDirectory}/.local/bin"
+        #       "appimages-appmanager-share:${config.home.homeDirectory}/.local/share/app-manager"
+        #     ];
+        #     pre_init_hooks = writeInitScript "appimages-pre" ''
+        #                   chown -R ${config.home.username}: \
+        #                       ${config.home.homeDirectory}/Applications \
+        #                       ${config.home.homeDirectory}/.local/share/applications \
+        #                       ${config.home.homeDirectory}/.local/bin \
+        #                       ${config.home.homeDirectory}/.local/share/app-manager \
+        #     '';
+        #   };
     };
   };
 }
