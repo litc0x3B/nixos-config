@@ -14,6 +14,27 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
+
+    # Запрещаем Chromium/Electron/WebRTC-клиентам менять громкость источников захвата
+    # (микрофона и виртуального источника vencord-screen-share при демонстрации экрана в Vesktop)
+    extraConfig.pipewire-pulse."99-block-webrtc-source-volume" = {
+      "pulse.rules" = [
+        {
+          matches = [
+            { "application.name" = "vesktop"; }
+            { "application.name" = "WEBRTC VoiceEngine"; }
+            { "application.name" = "Chromium"; }
+            { "application.name" = "Chromium input"; }
+            { "application.process.binary" = "Discord"; }
+            { "application.process.binary" = "vesktop"; }
+            { "application.process.binary" = "electron"; }
+          ];
+          actions = {
+            quirks = [ "block-source-volume" ];
+          };
+        }
+      ];
+    };
   };
 
   environment.sessionVariables = {

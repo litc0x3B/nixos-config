@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   # Wait for xdg-desktop-portal to register GlobalShortcuts before starting Definer.
   definerAutostart = pkgs.writeShellScript "definer-autostart" ''
@@ -26,8 +26,8 @@ in
   xdg.configFile."autostart/steam.desktop".text = ''
     [Desktop Entry]
     Type=Application
-    Name=Vesktop
-    Exec=${lib.getExe pkgs.steam} -silent %U
+    Name=Steam
+    Exec=${lib.getExe osConfig.programs.steam.package} -silent %U
   '';
 
   xdg.configFile."autostart/com.lumetrium.definer.desktop".text = ''

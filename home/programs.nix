@@ -126,13 +126,22 @@ in
   programs.mpv = {
     enable = true;
     scripts = [ pkgs.mpvScripts.uosc ];
-    config = {screenshot-directory="~/Pictures/mpv"; };
+    config = {
+      screenshot-directory = "~/Pictures/mpv";
+    };
   };
 
   programs.sda-qt6.enable = true;
 
-  programs.vesktop =
-  {
+  programs.vesktop = {
     enable = true;
+    mutableSettings = true;
+    settings = {
+      hardwareAcceleration = true;
+      hardwareVideoAcceleration = true;
+      hardwareVideoEncoding = true;
+      clickTrayToShowHide = true;
+      nativeTitleBar = true;
+    };
   };
 }
