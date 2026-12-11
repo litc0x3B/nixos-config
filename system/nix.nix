@@ -62,6 +62,12 @@
     ];
   };
 
+  nix =
+  {
+    daemonCPUSchedPolicy = "idle";
+    daemonIOSchedClass = "idle";
+  };
+
   documentation = {
     nixos.enable = false;
     man.enable = true;

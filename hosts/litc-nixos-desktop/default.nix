@@ -146,7 +146,7 @@
     }
   ];
 
-  nix.settings.cores = 4;
+  # nix.settings.cores = 4;
 
   # Дополнительные настройки Home Manager для хоста litc-nixos-desktop
   home-manager.users.litc = import ./home;
