@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   inputs,
   ...
@@ -9,29 +10,6 @@ let
     name = "Vault";
     path = "Obsidian/${name}";
   };
-
-  # Declarative native messaging host for Pywalfox Firefox extension provided by Noctalia
-  noctalia-firefox-theme-host = pkgs.runCommand "noctalia-firefox-theme-host" { } ''
-        wrapper=$out/bin/noctalia-firefox-host
-        mkdir -p $out/bin $out/lib/mozilla/native-messaging-hosts
-        cat > $wrapper << 'EOF'
-        #!/usr/bin/env bash
-        exec ${pkgs.noctalia}/bin/noctalia "$@"
-        EOF
-        chmod +x $wrapper
-
-        cat > $out/lib/mozilla/native-messaging-hosts/pywalfox.json << EOF
-    {
-      "name": "pywalfox",
-      "description": "Noctalia Firefox theme native messaging host",
-      "path": "$wrapper",
-      "type": "stdio",
-      "allowed_extensions": [
-        "pywalfox@frewacom.org"
-      ]
-    }
-    EOF
-  '';
 in
 {
   imports = [ inputs.sda-qt6.homeManagerModules.default ];
@@ -65,10 +43,6 @@ in
       ];
     };
 
-    nativeMessagingHosts = [
-      noctalia-firefox-theme-host
-    ];
-
     profiles = {
       "default" = {
         id = 0;
@@ -98,6 +72,18 @@ in
         ];
       };
     };
+  };
+
+  # Declarative Pywalfox manifest pointing directly to Noctalia so GC never leaves a dead .noctalia-wrapped path
+  home.file.".mozilla/native-messaging-hosts/pywalfox.json" = {
+    text = builtins.toJSON {
+      name = "pywalfox";
+      description = "Noctalia Firefox theme native messaging host";
+      path = "${osConfig.programs.noctalia.package}/bin/noctalia";
+      type = "stdio";
+      allowed_extensions = [ "pywalfox@frewacom.org" ];
+    };
+    force = true;
   };
 
   programs.btop = {
