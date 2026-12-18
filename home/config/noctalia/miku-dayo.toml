@@ -13,14 +13,16 @@ enabled = true
 order = [ "default", "bar2" ]
 
     [bar.bar2]
-    background_opacity = 0.79999998211860657
-    capsule_thickness = 0.86999998427927494
+    background_opacity = 0.7999999821186066
+    border_width = 0.5
+    capsule_thickness = 0.8699999842792749
     center = [ "bar_3", "workspaces", "bar_4" ]
     concave_edge_corners = false
     enabled = true
     end = [
         "media",
         "tray",
+        "privacy",
         "status_3",
         "wallpaper",
         "wallhaven_2",
@@ -37,20 +39,21 @@ order = [ "default", "bar2" ]
         "session"
     ]
     margin_edge = 4
-    margin_ends = 3
+    margin_ends = 5
+    panel_overlap = 0
     position = "bottom"
-    radius = 22
+    radius = 12
     scale = 1.1500000096857548
-    start = [ "launcher", "taskbar_3" ]
+    start = [ "launcher", "taskbar-pinned", "taskbar_3" ]
     thickness = 48
 
     [bar.default]
-    background_opacity = 0.79999998211860657
+    background_opacity = 0.7999999821186066
     border_width = 0.5
     capsule = true
     capsule_border = "outline_variant"
     capsule_border_width = 0.5
-    capsule_opacity = 0.99999997764825821
+    capsule_opacity = 0.9999999776482582
     center = [ "group:g3", "group:g5", "status_2", "group:g7" ]
     concave_edge_corners = false
     enabled = false
@@ -83,7 +86,7 @@ order = [ "default", "bar2" ]
         fill = "surface_container"
         id = "g2"
         members = [ "battery", "brightness", "volume" ]
-        opacity = 0.91999995708465576
+        opacity = 0.9199999570846558
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -107,7 +110,7 @@ order = [ "default", "bar2" ]
         fill = "surface_container"
         id = "g4"
         members = [ "tray_group_icon", "tray" ]
-        opacity = 0.91999995708465576
+        opacity = 0.9199999570846558
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -119,7 +122,7 @@ order = [ "default", "bar2" ]
         fill = "surface_container"
         id = "g5"
         members = [ "audio_visualizer", "media" ]
-        opacity = 0.91999995708465576
+        opacity = 0.9199999570846558
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -131,7 +134,7 @@ order = [ "default", "bar2" ]
         fill = "surface_container"
         id = "g6"
         members = [ "network", "bluetooth" ]
-        opacity = 0.91999995708465576
+        opacity = 0.9199999570846558
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -143,7 +146,7 @@ order = [ "default", "bar2" ]
         fill = "surface_container"
         id = "g7"
         members = [ "group_icon", "launcher_2", "widget_5", "vpn_widget", "toggle_2", "bar", "bar_2", "status" ]
-        opacity = 0.91999995708465576
+        opacity = 0.9199999570846558
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -159,10 +162,10 @@ order = [ "default", "bar2" ]
         padding = 6.0
 
 [control_center]
-hidden_tabs = [ "power", "bluetooth" ]
+hidden_tabs = []
 
     [control_center.media]
-    show_visualizer = false
+    show_visualizer = true
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -252,21 +255,26 @@ widget_order = [
         show_when_idle = false
 
     [desktop_widgets.widget.desktop-widget-0000000000000004]
-    box_height = 80.0
-    box_width = 160.0
-    cx = 96.0
-    cy = 540.0
+    box_height = 136.0
+    box_width = 168.0
+    cx = 108.0
+    cy = 560.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
     type = "weather"
 
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = true
+        shadow = false
+        show_forecast = true
+
     [desktop_widgets.widget.desktop-widget-0000000000000005]
     box_height = 128.0
     box_width = 320.0
     cx = 176.0
-    cy = 428.0
+    cy = 420.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -277,21 +285,25 @@ widget_order = [
     box_height = 0.0
     box_width = 0.0
     cx = 236.0
-    cy = 252.5
+    cy = 252.0
     output = "DVI-D-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
     type = "yahya637/process-monitor:desktop"
 
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        desktop_group_by_app = true
+        desktop_show_icons = true
+
 [dock]
-active_opacity = 0.98999997787177563
-background_opacity = 0.99999997764825821
+active_opacity = 0.9899999778717756
+background_opacity = 0.9999999776482582
 border_width = 0.5
 concave_edge_corners = false
 enabled = false
 icon_size = 37
-inactive_opacity = 0.97999997809529305
+inactive_opacity = 0.979999978095293
 launcher_position = "start"
 margin_edge = 6
 pinned = [ "firefox", "org.gnome.Nautilus", "kitty", "dev.zed.Zed", "vesktop" ]
@@ -308,8 +320,9 @@ up = [ "Up", "Ctrl+p" ]
 address = "Moscow, Russia"
 
 [lockscreen]
-blur_intensity = 0.48999998904764652
+blur_intensity = 0.4899999890476465
 monitors = [ "DVI-D-1" ]
+transition = [ "diamond", "honeycomb", "stripes", "wipe" ]
 
 [lockscreen_widgets]
 enabled = true
@@ -387,7 +400,7 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 960.00006103515625
+    cx = 960.0000610351562
     cy = 897.999755859375
     output = "Virtual-1"
     placement_height = 1080.0
@@ -433,13 +446,13 @@ widget_order = [
         show_when_idle = false
 
 [notification]
-background_opacity = 0.79999998211860657
+background_opacity = 0.7999999821186066
 border_width = 1.5
 offset_x = 6
 position = "bottom_right"
 
 [osd]
-background_opacity = 0.79999998211860657
+background_opacity = 0.7999999821186066
 
 [plugin_settings."aabidk20/yt-music"]
 mini_open_near_click = true
@@ -541,9 +554,10 @@ umbriel_audio_provider_enabled = true
     floating_offset = 4
     open_near_click_control_center = true
     open_near_click_launcher = true
+    open_near_click_session = true
     open_near_click_wallpaper = true
     session_placement = "floating"
-    session_position = "bottom_right"
+    session_position = "auto"
     transparency_mode = "soft"
     wallpaper_placement = "floating"
 
@@ -554,14 +568,14 @@ umbriel_audio_provider_enabled = true
     [shell.screenshot]
     confirm_region = true
     directory = "/home/litc/Pictures/Screenshots"
-    region_dim_opacity = 0.65999998524785042
+    region_dim_opacity = 0.6599999852478504
     remember_last_region = false
 
     [shell.session]
     grid = true
 
     [shell.shadow]
-    alpha = 0.99999997764825821
+    alpha = 0.9999999776482582
     direction = "down"
 
     [shell.window_switcher]
@@ -608,8 +622,13 @@ wallpaper_scheme = "m3-fruit-salad"
         input_path = "/home/litc/.local/state/noctalia/plugins/materialized/community/palette-creator/templates/live-snapshot.tpl"
         output_path = "/home/litc/.local/state/noctalia/plugin-data/kyle-palette-creator/live-snapshot.json"
 
+        [theme.templates.user.umbriel]
+        input_path = "/nix/store/9pa2n47fb4qh3zdq03kizy1gbf1cccw5-umbriel-theme.toml"
+        output_path = "/home/litc/.config/umbriel/noctalia-theme.toml"
+
 [wallpaper]
 directory = "/home/litc/Pictures/Wallpapers"
+transition = [ "diamond", "honeycomb", "stripes", "zoom" ]
 transition_duration = 1400
 transition_on_startup = true
 
@@ -674,7 +693,7 @@ type = "yahya637/process-monitor:bar"
 
 [widget.cat]
 cat_size = 32
-font_scale = 1.1699999999999999
+font_scale = 1.17
 show_cpu_percent = true
 type = "dotnetrob/cat:cat"
 
@@ -710,10 +729,14 @@ type = "alexander/game-launcher:launcher"
 art_size = 26
 hide_when_no_media = true
 max_length = 124
+show_progress = true
 title_scroll = "always"
 
 [widget.network]
 show_label = false
+
+[widget.privacy]
+hide_inactive = true
 
 [widget.status]
 type = "mindnbytes/nix-status:status"
@@ -736,6 +759,15 @@ show_workspace_label = true
 workspace_group_capsule = true
 workspace_group_content = "icons"
 workspace_label_placement = "corner"
+
+[widget.taskbar-pinned]
+enabled = false
+pinned = [ "firefox", "zeditor", "vesktop", "code" ]
+pinned_opacity = 1.0
+show_active_indicator = false
+show_all_outputs = true
+show_running = false
+type = "taskbar"
 
 [widget.taskbar_3]
 only_active_workspace = true
