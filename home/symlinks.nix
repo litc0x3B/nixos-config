@@ -19,9 +19,6 @@ let
 in
 {
   xdg.configFile = mkLinks "config" [
-    "niri/config.kdl"
-    "niri/pin-rules.json"
-    "niri/window-rules.kdl"
     "kitty/kitty.conf"
     "noctalia/palettes/"
     "umbriel/config.toml"

@@ -33,7 +33,6 @@ in
   };
 
   xdg.configFile = mkLinks "" [
-    { "niri/host-overrides.kdl" = "niri.kdl"; }
     { "kitty/host-overrides.conf" = "kitty.conf"; }
     { "umbriel/host-overrides.toml" = "umbriel.toml"; }
   ];

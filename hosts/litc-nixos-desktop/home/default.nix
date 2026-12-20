@@ -24,7 +24,6 @@ in
   imports = [./autostart-fixes.nix];
   xdg.configFile =
     mkLinks "" [
-      { "niri/host-overrides.kdl" = "niri.kdl"; }
       { "umbriel/host-overrides.toml" = "umbriel.toml"; }
     ];
 
@@ -51,9 +50,8 @@ in
 
   home.activation = {
     myActivationAction = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p /mnt/storage/Downloads
-      mkdir -p /mnt/storage/Music
-      mkdir -p /mnt/storage/Videos
+      # Не роняем активацию Home Manager, если ntfs3 не смог смонтировать /mnt/storage (например, из-за dirty-флага)
+      mkdir -p /mnt/storage/Downloads /mnt/storage/Music /mnt/storage/Videos 2>/dev/null || true
     '';
   };
 
