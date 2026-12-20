@@ -38,6 +38,6 @@ in
   ];
 
   xdg.dataFile = mkLinks "" {
-    "noctalia/plugins/ruh-vpn" = "noctalia-plugins/ruh-vpn";
+    # "noctalia/plugins/ruh-vpn" = "noctalia-plugins/ruh-vpn";
   };
 }
