@@ -18,6 +18,7 @@
     ./system/desktop.nix
     ./system/virtualisation.nix
     ./system/fhs-compat-share.nix
+    ./system/software-center-pkgs.nix
   ];
 
   # Настройки загрузчика (bootloader) перенесены в hosts/<hostName>/default.nix

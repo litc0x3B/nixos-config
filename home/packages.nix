@@ -1,16 +1,25 @@
 { pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
+    # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
+    unstable.boilr
+    sgdboop
+    unstable.steam-art-manager
+
+    #############################
+    # here i started adding packages to the top of the list cuz i'm lazy bitch and don't want to scroll
     xdg-terminal-exec # what is that?
-    unstable.heroic
-    # installed globally
-    # noctalia
+    heroic
 
     # dorion  #discord client
-    (unstable.lutris.override {
-      lutris-unwrapped = unstable.lutris-unwrapped.overridePythonAttrs (old: {
-        dependencies = (old.dependencies or [ ]) ++ [ unstable.python3Packages.pefile ];
+    (lutris.override {
+      lutris-unwrapped = lutris-unwrapped.overridePythonAttrs (old: {
+        dependencies = (old.dependencies or [ ]) ++ [ python3Packages.pefile ];
       });
+      # extraLibraries = pkgs: [
+      #       libGL
+      #       libglvnd
+      #     ];
     })
     # cine # mpv based video player
     telegram-desktop
@@ -66,7 +75,6 @@
     antigravity-cli
     antigravity-hub
 
-    # pkgs.agy.antigravity-hub
     # niri-window-pin
     rc-sync
     pkgs.unfree.ouch-rar
@@ -86,7 +94,6 @@
 
     hyprpicker
     onlyoffice-desktopeditors
-    # pixelorama
     pkgs.unfree.aseprite
 
     pavucontrol
@@ -102,17 +109,10 @@
 
     file
     handlr-regex
-    inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
-    junction
+    # inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # junction
     v2rayn
-    # gui-for-singbox
     baobab
-    # quiver-launcher
-    # inputs.sda-qt6.packages.${system}.default
-    # ristretto
-    # gapless
-    # amberol
-    # semito
     gthumb
   ];
 }

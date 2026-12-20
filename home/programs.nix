@@ -68,7 +68,6 @@ in
           ublock-origin
           pywalfox
           raindropio
-          unofficial-saladict-popup-dictionary
         ];
       };
     };

@@ -20,6 +20,7 @@
     ./umbriel-helpers.nix
     ./dev-packages.nix
     ./appimages.nix
+    ./app-manager.nix
   ];
 
   home.username = "litc";

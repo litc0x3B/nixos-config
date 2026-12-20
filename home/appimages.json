@@ -40,6 +40,17 @@
       "tags": [
         "desktop"
       ]
+    },
+    "afterglow": {
+      "version": "0.1.0",
+      "url": "https://github.com/BigBoot/Afterglow/releases/download/v0.1.0/Afterglow.AppImage",
+      "hash": "sha256-t+yKYOIL5JZCLSz/mH+bMRnq+Y2VrmZwV7OCq84PYxA=",
+      "source": {
+        "type": "github",
+        "repo": "BigBoot/Afterglow",
+        "assetUpdatedAt": "2025-12-30T18:42:39Z",
+        "assetDigest": "sha256:b7ec8a60e20be496422d2cff987f9b3119eaf98d95ae667057b382abce0f6310"
+      }
     }
   }
 }
