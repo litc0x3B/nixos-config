@@ -5,12 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unfree.url = "github:NixOS/nixpkgs/0d9e9b832d03ac387417e16ce1febf73b2e631e1";
+    # nix-software-center.url = "github:snowfallorg/nix-software-center";
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     appinix = {
       url = "github:litc0x3B/appinix";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     recomplauncher = {
