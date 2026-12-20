@@ -16,7 +16,7 @@ order = [ "default", "bar2" ]
     background_opacity = 0.7999999821186066
     border_width = 0.5
     capsule_thickness = 0.8699999842792749
-    center = [ "bar_3", "workspaces", "bar_4" ]
+    center = [ "bar_3", "audio_visualizer", "bar_4" ]
     concave_edge_corners = false
     enabled = true
     end = [
@@ -24,9 +24,6 @@ order = [ "default", "bar2" ]
         "tray",
         "privacy",
         "status_3",
-        "wallpaper",
-        "wallhaven_2",
-        "notifications",
         "clipboard",
         "network",
         "bluetooth",
@@ -34,6 +31,7 @@ order = [ "default", "bar2" ]
         "brightness",
         "battery",
         "keyboard_layout",
+        "notifications",
         "clock",
         "control-center",
         "session"
@@ -41,11 +39,14 @@ order = [ "default", "bar2" ]
     margin_edge = 4
     margin_ends = 5
     panel_overlap = 0
-    position = "bottom"
-    radius = 12
+    position = "top"
+    radius = 18
     scale = 1.1500000096857548
-    start = [ "launcher", "taskbar-pinned", "taskbar_3" ]
-    thickness = 48
+    start = [ "launcher", "taskbar-pinned", "taskbar_3", "wallpaper", "wallhaven_2", "w_engine_widget_2", "workspaces" ]
+    thickness = 43
+
+        [bar.bar2.monitor.sunhine]
+        enabled = false
 
     [bar.default]
     background_opacity = 0.7999999821186066
@@ -182,9 +183,7 @@ hidden_tabs = []
 [desktop_widgets]
 schema_version = 2
 widget_order = [
-    "desktop-widget-0000000000000001",
     "desktop-widget-0000000000000002",
-    "desktop-widget-0000000000000003",
     "desktop-widget-0000000000000004",
     "desktop-widget-0000000000000005",
     "desktop-widget-0000000000000006"
@@ -219,8 +218,8 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 336.0
     box_width = 352.0
-    cx = 192.0
-    cy = 180.0
+    cx = 184.0
+    cy = 220.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -257,8 +256,8 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 136.0
     box_width = 168.0
-    cx = 108.0
-    cy = 560.0
+    cx = 104.0
+    cy = 616.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -274,7 +273,7 @@ widget_order = [
     box_height = 128.0
     box_width = 320.0
     cx = 176.0
-    cy = 420.0
+    cy = 468.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -284,8 +283,8 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000006]
     box_height = 0.0
     box_width = 0.0
-    cx = 236.0
-    cy = 252.0
+    cx = 228.0
+    cy = 291.5
     output = "DVI-D-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -298,19 +297,22 @@ widget_order = [
 
 [dock]
 active_opacity = 0.9899999778717756
-background_opacity = 0.9999999776482582
+background_opacity = 0.7999999821186066
 border_width = 0.5
 concave_edge_corners = false
-enabled = false
-icon_size = 37
+enabled = true
+icon_size = 39
 inactive_opacity = 0.979999978095293
 launcher_position = "start"
-margin_edge = 6
-pinned = [ "firefox", "org.gnome.Nautilus", "kitty", "dev.zed.Zed", "vesktop" ]
-radius = 32
-reserve_space = true
+margin_edge = 4
+pinned = [ "firefox", "org.gnome.Nautilus", "kitty", "dev.zed.Zed", "vesktop", "steam", "net.lutris.Lutris", "code" ]
+radius = 27
+reserve_space = false
 show_dots = true
-smart_auto_hide = false
+smart_auto_hide = true
+
+    [dock.monitor.sunhine]
+    enabled = false
 
 [keybinds]
 down = [ "Down", "Ctrl+n" ]
@@ -331,7 +333,8 @@ widget_order = [
     "lockscreen-widget-0000000000000001",
     "lockscreen-login-box@Virtual-1",
     "lockscreen-login-box@HDMI-A-1",
-    "lockscreen-login-box@DVI-D-1"
+    "lockscreen-login-box@DVI-D-1",
+    "lockscreen-login-box@sunshine"
 ]
 
     [lockscreen_widgets.grid]
@@ -426,6 +429,35 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@sunshine"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 640.0
+    cy = 598.6666870117188
+    output = "sunshine"
+    placement_height = 720.0
+    placement_width = 1280.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@sunshine".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 240.0
     box_width = 816.0
@@ -449,10 +481,14 @@ widget_order = [
 background_opacity = 0.7999999821186066
 border_width = 1.5
 offset_x = 6
-position = "bottom_right"
+offset_y = 4
+position = "top_right"
 
 [osd]
 background_opacity = 0.7999999821186066
+
+    [osd.kinds]
+    privacy = false
 
 [plugin_settings."aabidk20/yt-music"]
 mini_open_near_click = true
@@ -513,13 +549,13 @@ enabled = [
     "noctalia/wallhaven",
     "dotnetrob/cat",
     "knyrps/nix-search",
-    "kenn/keybind-cheatsheet",
     "oldirtty/color_picker",
     "notfinaldev/web-search",
     "noctalia/translator",
     "aristides/udiskie",
     "yahya637/process-monitor",
-    "noctalia/umbriel-companion"
+    "noctalia/umbriel-companion",
+    "tadomika_ari/w-engine"
 ]
 
 [shell]
@@ -533,7 +569,7 @@ niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 popup_borders = true
 telemetry_enabled = true
-umbriel_audio_provider_enabled = true
+umbriel_audio_provider_enabled = false
 
     [shell.greeter_sync]
     auto_sync = true
@@ -551,7 +587,7 @@ umbriel_audio_provider_enabled = true
 
     [shell.panel]
     control_center_placement = "floating"
-    floating_offset = 4
+    floating_offset = 6
     open_near_click_control_center = true
     open_near_click_launcher = true
     open_near_click_session = true
@@ -592,7 +628,7 @@ custom_palette = "693509-fs"
 mode = "dark"
 source = "wallpaper"
 terminal_colors = "standard"
-wallpaper_scheme = "m3-fruit-salad"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty" ]
@@ -623,11 +659,11 @@ wallpaper_scheme = "m3-fruit-salad"
         output_path = "/home/litc/.local/state/noctalia/plugin-data/kyle-palette-creator/live-snapshot.json"
 
         [theme.templates.user.umbriel]
-        input_path = "/nix/store/9pa2n47fb4qh3zdq03kizy1gbf1cccw5-umbriel-theme.toml"
+        input_path = "/nix/store/df0j702gkyainrmn0g66cri7f8l0gqpv-umbriel-theme.toml"
         output_path = "/home/litc/.config/umbriel/noctalia-theme.toml"
 
 [wallpaper]
-directory = "/home/litc/Pictures/Wallpapers"
+directory = "/home/litc/Pictures/"
 transition = [ "diamond", "honeycomb", "stripes", "zoom" ]
 transition_duration = 1400
 transition_on_startup = true
@@ -656,7 +692,7 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/litc/Pictures/Wallpapers/sakuya_pixiv_cropped.jpg"
-    theme_mode = "dark"
+    theme_mode = "light"
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
@@ -753,6 +789,7 @@ group_by_workspace = true
 group_single_icon_per_app = false
 hide_empty_workspaces = false
 icon_scale = 1.2000000000000002
+only_active_workspace = true
 show_active_indicator = false
 show_running = false
 show_workspace_label = true
@@ -770,7 +807,9 @@ show_running = false
 type = "taskbar"
 
 [widget.taskbar_3]
-only_active_workspace = true
+enabled = false
+group_single_icon_per_app = true
+only_active_workspace = false
 show_all_outputs = true
 show_window_title = true
 taskbar_max_width = 600
@@ -794,6 +833,9 @@ show_ping = false
 type = "umedbazarov/ruh-vpn:vpn_widget"
 
 [widget.w-engine-widget]
+type = "tadomika_ari/w-engine:w-engine-widget"
+
+[widget.w_engine_widget_2]
 type = "tadomika_ari/w-engine:w-engine-widget"
 
 [widget.wallhaven]

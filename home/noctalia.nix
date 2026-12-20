@@ -60,7 +60,7 @@ in
           text_unfocused = "#{{colors.on_surface_variant.default.hex_stripped}}FF";
           close = "#{{colors.error.default.hex_stripped}}FF";
           close_glyph = "#{{colors.on_error.default.hex_stripped}}FF";
-          close_glyph_hover = "#{{colors.on_errotomlFormat.generater.default.hex_stripped}}FF";
+          close_glyph_hover = "#{{colors.on_error.default.hex_stripped}}FF";
           maximize = "#{{colors.primary.default.hex_stripped}}FF";
           maximize_glyph = "#{{colors.on_primary.default.hex_stripped}}FF";
           maximize_glyph_hover = "#{{colors.on_primary.default.hex_stripped}}FF";
