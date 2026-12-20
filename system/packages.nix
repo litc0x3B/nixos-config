@@ -24,7 +24,6 @@
     btop
     # antigravity-cli
     nodejs
-    distrobox
     fastfetch
     yazi
 

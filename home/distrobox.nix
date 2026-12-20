@@ -1,22 +1,52 @@
-{ pkgs, osConfig, config, ... }:
+{ pkgs, lib, osConfig, config, ... }:
 let
-  writeInitScript = flag: body:
-  let
-    fullFlagPath = "/var/lib/.distrobox_init_${flag}";
-    script = pkgs.writeText "distrobox-init-${flag}.sh" ''
-      set -e
-      # exec only once
-      [ -f "${fullFlagPath}" ] && exit 0
+  initHooksDir = "distrobox/hooks";
+  initHook = flag: "sh /run/host${config.xdg.configHome}/${initHooksDir}/init-${flag}.sh";
 
-      ${body}
+  initScripts = {
+    base-pre = ''
+      # chaotic aur
+      pacman-key --init
+      pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
+      pacman-key --lsign-key 3056513887B78AEB
+      pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' --noconfirm
+      pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst' --noconfirm
+      cat << 'EOF' >> /etc/pacman.conf
+      [chaotic-aur]
+      Include = /etc/pacman.d/chaotic-mirrorlist
+      EOF
 
-      # success flag
-      touch "${fullFlagPath}"
+      pacman -Syu --noconfirm
+
+      ln -s /run/host/run/systemd/system /run/systemd
+      mkdir -p /run/dbus
+      ln -s /run/host/run/dbus/system_bus_socket /run/dbus
     '';
-  in
-    "sh /run/host${script}";
+
+    base = ''
+      reflector --country RU --protocol https --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
+      usermod -s /usr/bin/zsh ${config.home.username}
+    '';
+  };
 in
 {
+  xdg.configFile = lib.mapAttrs' (
+    flag: body:
+    lib.nameValuePair "${initHooksDir}/init-${flag}.sh" {
+      executable = true;
+      text = ''
+        set -e
+        # exec only once
+        [ -f "/var/lib/.distrobox_init_${flag}" ] && exit 0
+
+        ${body}
+
+        # success flag
+        touch "/var/lib/.distrobox_init_${flag}"
+      '';
+    }
+  ) initScripts;
+
   programs.distrobox = {
     enable = true;
     package = pkgs.unstable.distrobox;
@@ -43,29 +73,9 @@ in
         in
         {
           image = "archlinux:latest";
-          pre_init_hooks = writeInitScript "base-pre" ''
-            # chaotic aur
-            pacman-key --init
-            pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
-            pacman-key --lsign-key 3056513887B78AEB
-            pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' --noconfirm
-            pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst' --noconfirm
-            cat << 'EOF' >> /etc/pacman.conf
-            [chaotic-aur]
-            Include = /etc/pacman.d/chaotic-mirrorlist
-            EOF
-
-            pacman -Syu --noconfirm
-
-            ln -s /run/host/run/systemd/system /run/systemd
-            mkdir -p /run/dbus
-            ln -s /run/host/run/dbus/system_bus_socket /run/dbus
-          '';
+          pre_init_hooks = initHook "base-pre";
           additional_packages = "${builtins.concatStringsSep " " packages}";
-          init_hooks = writeInitScript "base" ''
-            reflector --country RU --protocol https --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
-            usermod -s /usr/bin/zsh ${config.home.username}
-          '';
+          init_hooks = initHook "base";
           nvidia = builtins.elem "nvidia" osConfig.services.xserver.videoDrivers;
           entry = false;
         };
