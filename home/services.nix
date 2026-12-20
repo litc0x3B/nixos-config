@@ -7,7 +7,7 @@
     enable = true;
     settings = {
       global_flags = "--resilient --recover --max-lock %tm";
-      sync_freq_minutes = 4;
+      sync_freq_minutes = 15;
       mappings = {
         sync = {
           path1 = "~/Sync";
