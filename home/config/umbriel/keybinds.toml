@@ -18,8 +18,10 @@
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
 "Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle oldirtty/color_picker:panel", repeat = false }
-# "Mod+Z" = { action = "spawn umbriel-layout-menu", repeat = false }
+"Mod+Shift+Z" = { action = "spawn umbriel-layout-menu", repeat = false }
 # "Mod+D" = { action = "spawn definer --capture-word", repeat = false }
+"Mod+D" = "workspace-toggle-show-desktop"
+"Mod+Z" = "window-minimize"
 # "Mod+Shift+D" = { action = "spawn definer --capture-translate", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }

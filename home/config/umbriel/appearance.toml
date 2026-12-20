@@ -14,12 +14,12 @@ radius = 3
 # mode = "on" # Follow client decoration preferences.
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
-height = 32
+height = 34
 font = "sans 10"
 # title_align = "left" # "left", "center" (on the whole bar, clear of the buttons), or "right".
 # button_position = "right" # or "left"
 # buttons = ["minimize", "maximize", "close"] # From the title outward; leave one out to hide it.
-button_size = 15 # Diameter or side in logical pixels, 1 up to height; -1 derives it from height.
+button_size = 16 # Diameter or side in logical pixels, 1 up to height; -1 derives it from height.
 # button_gap = 8 # Space between neighbouring buttons.
 # button_padding = -1 # Space between the button row and the bar edge: -1 matches the space above and below.
 # button_corner_radius = -1 # Follow the window's corner_radius; 0 makes square buttons.

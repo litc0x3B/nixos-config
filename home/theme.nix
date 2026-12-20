@@ -44,15 +44,15 @@
     };
 
     gtk3.extraConfig = {
-      gtk-decoration-layout = ":minimize,maximize,close";
+      gtk-decoration-layout = ":minimize,close";
     };
 
     gtk4.extraConfig = {
-      gtk-decoration-layout = ":minimize,maximize,close";
+      gtk-decoration-layout = ":minimize,close";
     };
   };
 
   dconf.settings."org/gnome/desktop/wm/preferences" = {
-    button-layout = ":minimize,maximize,close";
+    button-layout = ":minimize,close";
   };
 }

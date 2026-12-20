@@ -32,7 +32,8 @@
 # moves anything behind them.
 [[window_rule]]
 blur = true
-blur_optimized = false
+blur_optimized = true
+corner_radius = 12
 
 # [[window_rule]]
 # match.app_id = "^dev.noctalia.Noctalia$"
