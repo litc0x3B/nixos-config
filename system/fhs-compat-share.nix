@@ -1,23 +1,10 @@
 { pkgs, ... }:
 
 {
-  # Включение генерации каталога шрифтов в /run/current-system/sw/share/X11/fonts
-  fonts.fontDir.enable = true;
-
   # Поддержка FUSE bindfs для маунта с разыменованием симлинков
   system.fsPackages = [ pkgs.bindfs ];
 
-  # Проброс системных шрифтов, иконок и тем в стандартные FHS-пути /usr/share
-  fileSystems."/usr/share/fonts" = {
-    device = "/run/current-system/sw/share/X11/fonts";
-    fsType = "fuse.bindfs";
-    options = [
-      "ro"
-      "x-gvfs-hide"
-      "resolve-symlinks"
-    ];
-  };
-
+  # Проброс системных иконок и тем в стандартные FHS-пути /usr/share
   fileSystems."/usr/share/icons" = {
     device = "/run/current-system/sw/share/icons";
     fsType = "fuse.bindfs";
