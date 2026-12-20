@@ -5,6 +5,8 @@ autostart = ["umbriel msg workspace-switch STACKING2", "umbriel msg workspace-sw
 [output.DVI-D-1]
 # mode = "2560x1440@144"
 position = [1920, 0]
+tearing = false
+direct_scanout = false
 # scale = 1.25
 # vrr = "fullscreen"
 # hdr = "auto"
@@ -13,6 +15,8 @@ position = [1920, 0]
 # sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
 [output.HDMI-A-1]
+tearing = false
+direct_scanout = false
 position = [0, 0]
 
 [[workspace]]
@@ -20,12 +24,25 @@ order = 1
 name = "STACKING1"
 home_output = "DVI-D-1"
 layout.mode = "stacking"
+# layout.struts.left = -6
+# layout.struts.right = -6
+# layout.struts.top = -5
+# layout.struts.bottom = -5
+
+[layout]
+gap = 4
+
 
 [[workspace]]
 order = 1
 name = "STACKING2"
 home_output = "HDMI-A-1"
 layout.mode = "stacking"
+layout.struts.left = -5
 
-[layout]
-mode = "scrolling"
+
+# Route Gamescope to the virtual Sunshine output during a stream;
+# Umbriel ignores `default_output` when `sunshine` does not exist.
+[[window_rule]]
+match.app_id = "^gamescope$"
+default_output = "sunshine"

@@ -22,7 +22,7 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
 - `hosts/` — Host-specific configurations:
   - `hosts/litc-nixos-vm/` — VM host.
   - `hosts/litc-nixos-laptop/` — Laptop host.
-  - `hosts/litc-nixos-desktop/` — Desktop host (NVIDIA GTX 1060).
+  - `hosts/litc-nixos-desktop/` — Desktop host (NVIDIA GTX 1060, declarative Sunshine virtual-output streaming in `sunshine.nix`).
 - `home/` — Modular Home Manager configuration for user `litc`:
   - `home/default.nix` — Main entrypoint, base user identity/stateVersion, and submodule imports.
   - `home/theme.nix` — GTK, cursor, icon/theme XDG data links, `kdeglobals`, and window decoration dconf settings.

@@ -46,6 +46,7 @@
 
   programs.steam = {
     enable = true;
+    package = pkgs.steam;
     extraCompatPackages = with pkgs; [
       unstable.proton-ge-bin
       steamtinkerlaunch

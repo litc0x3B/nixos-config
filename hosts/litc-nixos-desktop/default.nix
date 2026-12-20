@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ./disko-config.nix
+    ./sunshine.nix
   ];
 
   # Загрузчик UEFI (systemd-boot)
@@ -94,10 +95,22 @@
   # Поддержка файловой системы NTFS
   boot.supportedFilesystems = [ "ntfs" ];
 
-  # Автоматическое монтирование жесткого диска 1TB
+  # Закрепление имён сетевых интерфейсов по MAC-адресу, чтобы сдвиг PCI-шин не менял wlp9s0/wlp10s0 и enp10s0/enp11s0
+  systemd.network.links = {
+    "10-wifi" = {
+      matchConfig.PermanentMACAddress = "dc:56:7b:2b:fd:a3";
+      linkConfig.Name = "wlp9s0";
+    };
+    "10-ethernet" = {
+      matchConfig.PermanentMACAddress = "9c:6b:00:c1:48:34";
+      linkConfig.Name = "enp10s0";
+    };
+  };
+
+  # Автоматическое монтирование жесткого диска 1TB (ядерный драйвер ntfs3)
   fileSystems."/mnt/storage" = {
     device = "/dev/disk/by-uuid/1E2A51B62A518BA1";
-    fsType = "ntfs-3g";
+    fsType = "ntfs3";
     options = [
       "nofail"
       "x-systemd.automount"
@@ -106,6 +119,10 @@
       "gid=100"
       "dmask=027"
       "fmask=0022"
+      "iocharset=utf8"
+      "noatime"
+      "prealloc"
+      "force"
     ];
   };
 
@@ -114,37 +131,29 @@
     motherboard = "amd";
   };
 
-  # Переназначение боковой клавиши мыши (mouse2) на Mod (Super / leftmeta) для niri
-  # services.keyd = {
-  #   enable = true;
-  #   keyboards = {
-  #     mouse = {
-  #       ids = [
-  #         "09da:3130"
-  #         "09da:3130:02e2f35b"
-  #       ];
-  #       settings = {
-  #         main = {
-  #           mouse2 = "leftmeta";
-  #         };
-  #       };
-  #     };
-  #   };
-  # };
 
-  services.displayManager.noctalia-greeter = {
-    settings = {
-      appearance.wallpaper.blur = 0.5;
-    };
+  # zram вместо zswap + резервный swapfile на диске с низким приоритетом
+  boot.zswap.enable = lib.mkForce false;
+
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 30;
+    priority = 100;
   };
 
-  boot.zswap.enable = lib.mkForce false;
   swapDevices = lib.mkForce [
     {
       device = "/var/lib/swapfile";
-      size = 16 * 1024;
+      size = 8 * 1024;
     }
   ];
+
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 15;
+    "vm.vfs_cache_pressure" = 150;
+    "vm.page-cluster" = 0;
+  };
 
   # nix.settings.cores = 4;
 
