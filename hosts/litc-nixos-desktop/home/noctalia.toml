@@ -1,0 +1,13 @@
+# 3. Указываем белый список ТОЛЬКО из физических дисплеев (виртуальные туда не попадут)
+[notification]
+monitors = ["HDMI-A-1"]
+
+[osd]
+follow_focused_output = false
+monitors = ["DVI-D-1", "HDMI-A-1"]
+
+[lockscreen]
+monitors = ["DVI-D-1"]
+
+[wallpaper.monitor.sunshine]
+enabled = false

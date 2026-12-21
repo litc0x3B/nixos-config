@@ -8,7 +8,7 @@ pkgs.antigravity-hub.overrideAttrs (oldAttrs: rec {
 
   postInstall = (oldAttrs.postInstall or "") + ''
     chmod +w $out/share/antigravity/resources/bin/language_server
-    python3 ${patch}/manager.py patch manager --path-manager $out/share/antigravity/resources/bin/language_server
+    python3 ${patch}/manager.py patch app --path-app $out/share/antigravity/resources/bin/language_server
     rm $out/share/antigravity/resources/bin/language_server.agybak
   '';
 })

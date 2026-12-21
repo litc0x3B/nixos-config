@@ -27,6 +27,9 @@
   # Видеокарта NVIDIA (GTX 1060 / Pascal)
   services.xserver.videoDrivers = [ "nvidia" ];
 
+  # Using cachyos signed kernel
+  cachyos-eac.enable = true;
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -45,7 +48,7 @@
     # Для Pascal (GTX 1060) и старше открытые модули ядра не поддерживаются
     open = false;
 
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+    # package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
   # Early KMS: загрузка драйвера NVIDIA в initrd для Plymouth

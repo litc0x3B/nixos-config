@@ -8,8 +8,9 @@
   programs.zsh.enable = true;
 
   programs.cdemu = {
-    enable = true;
-    gui = true;
+    # disabled because it relies on additional kernel module
+    enable = false;
+    gui = false;
   };
 
   programs.fuse.enable = true;

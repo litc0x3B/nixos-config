@@ -82,7 +82,7 @@ in
     xdg.configFile."noctalia/config.toml".text = ''
       [include]
       autoload = false
-      files = ["${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml"]
+      files = ["${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml", "./host-overrides.toml"]
 
       # [wallpaper.default]
       # path = "${./wallpaper.png}"

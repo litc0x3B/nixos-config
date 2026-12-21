@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unfree.url = "github:NixOS/nixpkgs/0d9e9b832d03ac387417e16ce1febf73b2e631e1";
+
+    cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     # nix-software-center.url = "github:snowfallorg/nix-software-center";
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
@@ -20,7 +22,7 @@
     };
 
     sda-qt6 = {
-      url = "github:Tenshou170/selectdefaultapplication-Qt6";
+      url = "github:litc0x3B/selectdefaultapplication-Qt6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -79,10 +81,18 @@
     agypatch.flake = false;
   };
 
-  # nixConfig = {
-  #   extra-substituters = [ "https://noctalia.cachix.org" ];
-  #   extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-  # };
+  nixConfig = {
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+      "https://cache.lantian.pub/lantian"
+      # "https://sda-qt6.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      # "sda-qt6.cachix.org-1:f+mZPJwYQKpzaAdGWj2DfdHV5uEjnYx1ZoAWfZfEGoA="
+    ];
+  };
 
   outputs =
     {
@@ -120,6 +130,8 @@
         home-manager.nixosModules.home-manager
         inputs.noctalia.nixosModules.default
         inputs.umbriel.nixosModules.default
+        inputs.cachyos-kernel.nixosModules.cachyos-eac
+        inputs.cachyos-kernel.nixosModules.epic-eac
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;

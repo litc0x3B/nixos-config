@@ -5,6 +5,9 @@
     unstable.boilr
     sgdboop
     unstable.steam-art-manager
+    euphonica
+    protonplus
+    ignition
 
     #############################
     # here i started adding packages to the top of the list cuz i'm lazy bitch and don't want to scroll
@@ -108,7 +111,7 @@
     cowsay
 
     file
-    handlr-regex
+    # handlr-regex
     # inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     # junction
     v2rayn

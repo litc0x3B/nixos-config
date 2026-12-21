@@ -22,5 +22,5 @@ let
   };
 in
 {
-  home.packages = [ app-manager ];
+  # home.packages = [ app-manager ];
 }

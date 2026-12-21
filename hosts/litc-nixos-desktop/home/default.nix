@@ -25,6 +25,7 @@ in
   xdg.configFile =
     mkLinks "" [
       { "umbriel/host-overrides.toml" = "umbriel.toml"; }
+      { "noctalia/host-overrides.toml" = "noctalia.toml"; }
     ];
 
   services.rc-sync.settings.mappings = {
@@ -61,9 +62,9 @@ in
     ffmpeg
 
     gale
-    (callPackage ../../../home/recomplauncher-patched.nix {
-      recomplauncherFlake = inputs.recomplauncher;
-    })
+    # (callPackage ../../../home/recomplauncher-patched.nix {
+    #   recomplauncherFlake = inputs.recomplauncher;
+    # })
 
     # osu-lazer-bin
     # deadlock-mod-manager

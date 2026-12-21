@@ -76,6 +76,8 @@ let
   sunshineSteamSession = pkgs.writeShellApplication {
     name = "sunshine-steam-session";
     runtimeInputs = [
+      config.programs.umbriel.package
+      pkgs.jq
       pkgs.procps
       pkgs.coreutils
       pkgs.systemd
@@ -97,11 +99,16 @@ let
         pgrep -u "$(id -u)" -x steam >/dev/null 2>&1
       }
 
-      wait_steam_exit() {
-        local max_steps="$1"
+      lutris_running() {
+        pgrep -u "$(id -u)" -f '/\.lutris-wrapped([[:space:]]|$)' >/dev/null 2>&1
+      }
+
+      wait_exit() {
+        local check_fn="$1"
+        local max_steps="$2"
         local i=0
         while [ "$i" -lt "$max_steps" ]; do
-          if ! steam_running; then
+          if ! "$check_fn"; then
             return 0
           fi
           sleep 0.2
@@ -112,15 +119,27 @@ let
 
       stop_steam() {
         "$steam_bin" -shutdown >/dev/null 2>&1 || true
-        if wait_steam_exit 75; then
+        if wait_exit steam_running 75; then
           return 0
         fi
         pkill -TERM -u "$(id -u)" -x steam >/dev/null 2>&1 || true
-        if wait_steam_exit 25; then
+        if wait_exit steam_running 25; then
           return 0
         fi
         pkill -KILL -u "$(id -u)" -x steam >/dev/null 2>&1 || true
-        wait_steam_exit 10 || true
+        wait_exit steam_running 10 || true
+      }
+
+      stop_lutris() {
+        if ! lutris_running; then
+          return 0
+        fi
+        pkill -TERM -u "$(id -u)" -f '/\.lutris-wrapped([[:space:]]|$)' >/dev/null 2>&1 || true
+        if wait_exit lutris_running 25; then
+          return 0
+        fi
+        pkill -KILL -u "$(id -u)" -f '/\.lutris-wrapped([[:space:]]|$)' >/dev/null 2>&1 || true
+        wait_exit lutris_running 10 || true
       }
 
       case "''${1:-}" in
@@ -131,8 +150,24 @@ let
             touch "$state_file"
             stop_steam
           fi
+          stop_lutris
           ;;
         run)
+          # Focus and warp the cursor into Gamescope once Umbriel maps its window.
+          (
+            i=0
+            while [ "$i" -lt 50 ]; do
+              id="$(umbriel windows --json 2>/dev/null |
+                jq -r '.[] | select(.app_id == "gamescope" and .id != "") | .id' 2>/dev/null |
+                head -n 1 || true)"
+              if [ -n "$id" ]; then
+                umbriel msg window-focus-warp "$id" >/dev/null 2>&1 || true
+                break
+              fi
+              sleep 0.2
+              i=$((i + 1))
+            done
+          ) &
           exec "$gamescope_bin" -f -e \
             -W "''${SUNSHINE_CLIENT_WIDTH:-1920}" \
             -H "''${SUNSHINE_CLIENT_HEIGHT:-1080}" \
@@ -143,7 +178,7 @@ let
         restore)
           # Wait briefly for Steam inside Gamescope to finish exiting so
           # `steam -silent` does not attach to a dying single-instance pipe.
-          if ! wait_steam_exit 25; then
+          if ! wait_exit steam_running 25; then
             stop_steam
           fi
           if [ -f "$state_file" ]; then

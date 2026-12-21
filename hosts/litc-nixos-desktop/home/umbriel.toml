@@ -19,6 +19,8 @@ tearing = false
 direct_scanout = false
 position = [0, 0]
 
+
+
 [[workspace]]
 order = 1
 name = "STACKING1"

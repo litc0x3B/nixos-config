@@ -19,6 +19,7 @@ hover_raises = false # Hover focuses only; clicks and keybinds raise.
 
 [input.cursor]
 # follows_focus = true
+hide_timeout_ms = 5000
 
 # Confine touch input to one display.
 #

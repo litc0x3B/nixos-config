@@ -29,5 +29,7 @@
     tray = "never";
   };
 
+    services.mpd.enable = true;
+
   # services.amberol.enable = true;
 }

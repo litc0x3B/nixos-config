@@ -7,7 +7,7 @@ prefer_no_csd = true
 # https://docs.noctalia.dev/umbriel/appearance/
 #
 [appearance.blur]
-radius = 3
+radius = 5
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 [appearance.title_bar]
