@@ -54,6 +54,25 @@ in
       # Не роняем активацию Home Manager, если ntfs3 не смог смонтировать /mnt/storage (например, из-за dirty-флага)
       mkdir -p /mnt/storage/Downloads /mnt/storage/Music /mnt/storage/Videos 2>/dev/null || true
     '';
+
+    linkSteamCompatdata = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      target="${config.home.homeDirectory}/Prefixes/steam"
+      link="/mnt/storage/SteamLibrary/steamapps/compatdata"
+
+      # Не роняем активацию, если /mnt/storage не смонтирован
+      if [ -d "/mnt/storage/SteamLibrary/steamapps" ]; then
+        mkdir -p "$target"
+        if [ -L "$link" ]; then
+          if [ "$(readlink "$link")" != "$target" ]; then
+            ln -sfn "$target" "$link"
+          fi
+        elif [ -d "$link" ]; then
+          echo "warning: $link is a real directory; move its contents to $target and remove it so it can be symlinked" >&2
+        else
+          ln -s "$target" "$link"
+        fi
+      fi
+    '';
   };
 
   home.packages = with pkgs; [
