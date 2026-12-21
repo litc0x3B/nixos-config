@@ -173,6 +173,7 @@ let
             -H "''${SUNSHINE_CLIENT_HEIGHT:-1080}" \
             -r "''${SUNSHINE_CLIENT_FPS:-60}" \
             --backend wayland \
+            --force-grab-cursor \
             -- "$steam_bin" -gamepadui -pipewire-dmabuf
           ;;
         restore)
