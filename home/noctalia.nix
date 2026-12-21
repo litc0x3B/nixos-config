@@ -79,10 +79,19 @@ in
       ];
     };
 
-    xdg.configFile."noctalia/config.toml".text = ''
+    xdg.configFile."noctalia/config.toml".text =
+      let
+        includeFiles = [
+          "${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml"
+        ]
+        ++ lib.optional (
+          config.xdg.configFile ? "noctalia/host-overrides.toml"
+        ) "${config.home.homeDirectory}/.config/noctalia/host-overrides.toml";
+      in
+      ''
       [include]
       autoload = false
-      files = ["${myConfig.fullHomePath}/config/noctalia/miku-dayo.toml", "./host-overrides.toml"]
+      files = [${lib.concatMapStringsSep ", " (p: ''"${p}"'') includeFiles}]
 
       # [wallpaper.default]
       # path = "${./wallpaper.png}"
