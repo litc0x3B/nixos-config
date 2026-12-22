@@ -9,8 +9,8 @@ let
   gamescopeBin = lib.getExe pkgs.gamescope;
 
   # Lifecycle script for Umbriel's virtual "sunshine" output.
-  # Adapted for Umbriel 1.1.0 IPC JSON (`output` field on windows and
-  # `--index`/`--output` workspace selectors).
+  # Compatible with Umbriel in nixos-26.11 (`output` field on windows and
+  # positional workspace index with `--output` selector).
   umbrielOutputScript = pkgs.writeShellApplication {
     name = "umbriel-output";
     runtimeInputs = [
@@ -55,7 +55,7 @@ let
               [ -n "$id" ] || continue
               umbriel msg window-focus "$id" >/dev/null 2>&1 || true
               umbriel msg window-move-to-workspace-silent \
-                --index "$target_index" --output "$target_output" >/dev/null 2>&1 || true
+                "$target_index" --output "$target_output" >/dev/null 2>&1 || true
             done < <(umbriel windows --json 2>/dev/null |
               jq -r --arg out "$name" '.[] | select(.output == $out and .id != "") | .id' 2>/dev/null || true)
           fi

@@ -49,13 +49,15 @@
   # Display Manager / Greeter (по умолчанию Noctalia Greeter)
   services.displayManager.noctalia-greeter = {
     enable = lib.mkDefault true;
-    passwordless-sync-users = [ "litc" ];
+    passwordlessSyncUsers = [ "litc" ];
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+    };
     settings = {
       #TODO: sync with home manager config values
       cursor = {
-        theme = "Bibata-Modern-Classic";
         size = 24;
-        path = pkgs.bibata-cursors;
       };
       appearance.hide_logo = true;
     };

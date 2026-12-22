@@ -9,7 +9,7 @@
     cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     # nix-software-center.url = "github:snowfallorg/nix-software-center";
 
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    # umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     appinix = {
       url = "github:litc0x3B/appinix";
@@ -31,14 +31,14 @@
     #
     app-manager.url = "github:kem-a/AppManager";
 
-    uruntime = {
-      url = "file+https://github.com/VHSgunzo/uruntime/releases/latest/download/uruntime-appimage-dwarfs-lite-x86_64";
-      flake = false;
-    };
+    # uruntime = {
+    #   url = "file+https://github.com/VHSgunzo/uruntime/releases/latest/download/uruntime-appimage-dwarfs-lite-x86_64";
+    #   flake = false;
+    # };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-    };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia/cachix";
+    # };
     nix-alien = {
       url = "github:thiagokokada/nix-alien";
       # inputs.nixpkgs.follows = "nixpkgs";
@@ -62,10 +62,10 @@
       # url = "git+file:///home/litc/Projects/rc-sync";
       # inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia-greeter = {
+    #   url = "github:noctalia-dev/noctalia-greeter";
+    #   # inputs.nixpkgs.follows = "nixpkgs";
+    # };
     qtengine = {
       url = "github:kossLAN/qtengine";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -102,7 +102,7 @@
       home-manager,
       nix-index-database,
       rc-sync,
-      noctalia-greeter,
+      # noctalia-greeter,
       qtengine,
       nix-flatpak,
       # nix-craftapps,
@@ -125,11 +125,11 @@
         ./configuration.nix
         # nix-craftapps.nixosModules.default
         disko.nixosModules.default
-        noctalia-greeter.nixosModules.default
+        # noctalia-greeter.nixosModules.default
         qtengine.nixosModules.default
         home-manager.nixosModules.home-manager
-        inputs.noctalia.nixosModules.default
-        inputs.umbriel.nixosModules.default
+        # inputs.noctalia.nixosModules.default
+        # inputs.umbriel.nixosModules.default
         inputs.cachyos-kernel.nixosModules.cachyos-eac
         inputs.cachyos-kernel.nixosModules.epic-eac
         {
@@ -142,7 +142,7 @@
             nix-index-database.homeModules.default
             rc-sync.homeManagerModules.default
             nix-flatpak.homeManagerModules.nix-flatpak
-            inputs.umbriel.homeModules.default
+            # inputs.umbriel.homeModules.default
             inputs.appinix.homeModules.default
             # inputs.chromium-webapps.homeManagerModules.default
             { programs.nix-index-database.comma.enable = true; }

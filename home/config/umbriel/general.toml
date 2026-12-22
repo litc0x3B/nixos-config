@@ -46,4 +46,4 @@ nvidia_sync_workaround = true
 [workspaces]
 back_and_forth = false
 empty_above = false
-cross_output_switch = "focus"
+# cross_output_switch = "focus"
