@@ -21,7 +21,7 @@ in
 {
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      text-scaling-factor = 0.85; # например, 0.9 или 1.25
+      text-scaling-factor = 0.85;
     };
   };
 
@@ -31,6 +31,8 @@ in
       name = lib.mkForce "Tela-purple-light";
     };
   };
+
+  home.pointerCursor.name = lib.mkForce "Bibata-Modern-Ice";
 
   xdg.configFile = mkLinks "" [
     { "kitty/host-overrides.conf" = "kitty.conf"; }

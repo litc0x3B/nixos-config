@@ -53,6 +53,8 @@
   # Дополнительные настройки Home Manager для хоста litc-nixos-laptop
   home-manager.users.litc = import ./home;
 
+  services.displayManager.noctalia-greeter.cursorTheme.name = lib.mkForce "Bibata-Modern-Ice";
+
   programs.qtengine = {
     enable = true;
     config = {

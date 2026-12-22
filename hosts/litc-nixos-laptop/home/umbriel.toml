@@ -1,5 +1,6 @@
 [layout]
 gap = 5
+mode = "scrolling"
 
 [layout.struts]
 top = 7
@@ -22,3 +23,9 @@ border_width = 2
 
 [appearance.blur]
 radius = 8
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 0
+offset_y = 3
