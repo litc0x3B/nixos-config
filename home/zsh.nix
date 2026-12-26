@@ -38,8 +38,11 @@
     };
 
     initContent = lib.mkMerge [
-      (lib.mkBefore "ZSH_DISABLE_COMPFIX=\"true\"")
+      (lib.mkBefore "ZSH_DISABLE_COMPFIX=\"true\"") #зачем?
       ''
+        # Сокращаем длинные пути в промпте темы gnzh
+        PROMPT="''${PROMPT//\%\~/%(5~|%-1~/…/%3~|%4~)}"
+
         # 1. Сохраняем оригинальную функцию Oh My Zsh под именем _orig_virtualenv_prompt_info
         functions -c virtualenv_prompt_info _orig_virtualenv_prompt_info
 

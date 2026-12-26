@@ -7,4 +7,4 @@ wine:
     steam_api: n,b
     steam_api64: n,b
     winmm: n,b
-  version: ge-proton
+  version: Proton-GE Latest

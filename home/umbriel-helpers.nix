@@ -81,7 +81,7 @@ let
         now_floating="$(umbriel focused-window --json 2>/dev/null | jq -r '.floating // false' 2>/dev/null || true)"
         if [[ "$now_floating" == "true" ]]; then
           umbriel msg window-set-primary-extent 0.5
-          umbriel msg window-set-secondary-extent 0.5
+          umbriel msg window-set-secondary-extent 0.75
         fi
       fi
     '';

@@ -19,7 +19,9 @@ in
   };
 
   home.packages = packages pkgs;
-  programs.zed-editor.package = pkgs.zed-editor.fhsWithPackages packages;
+  # programs.zed-editor.package = pkgs.zed-editor.fhsWithPackages packages;
+  programs.zed-editor.package = pkgs.zed-editor;
+
 
 
   # home.file."${agy-bin-parent}/agy".source = lib.getExe pkgs.antigravity-cli;

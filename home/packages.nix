@@ -2,7 +2,16 @@
 {
   home.packages = with pkgs; [
     # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
-    unstable.boilr
+    (boilr.overrideAttrs (oldAttrs: {
+      src = pkgs.fetchFromGitHub {
+        owner = "Saransh719";
+        repo = "BoilR";
+        rev = "e0a2bba8cd598c8e2f1d4599df05d9e274bb65da";
+        hash = "sha256-IUNJBOASrl7CJ3/5BBKJDTp+awpEFI+Dkqc1semtpVg=";
+      };
+
+      cargoHash = "sha256-G6FBBAV7Qri+rgRIpxn95yH+B6txALnY7CuW11jlSR4=";
+    }))
     sgdboop
     unstable.steam-art-manager
     euphonica
@@ -24,7 +33,7 @@
       #       libglvnd
       #     ];
     })
-    # cine # mpv based video player
+    cine # mpv based video player
     telegram-desktop
     file-roller
     rclone
@@ -116,6 +125,6 @@
     # junction
     v2rayn
     baobab
-    gthumb
+    unstable.gthumb
   ];
 }
