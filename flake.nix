@@ -32,7 +32,7 @@
     # chromium-webapps.url = "github:chobbledotcom/nix-chromium-webapps";
     # chromium-webapps.inputs.nixpkgs.follows = "nixpkgs";
     #
-    app-manager.url = "github:kem-a/AppManager";
+    # app-manager.url = "github:kem-a/AppManager";
 
     # uruntime = {
     #   url = "file+https://github.com/VHSgunzo/uruntime/releases/latest/download/uruntime-appimage-dwarfs-lite-x86_64";
