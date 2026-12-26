@@ -13,9 +13,10 @@ options = "grp:alt_shift_toggle"
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
 [input.focus]
-follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
 follows_mouse_max_scroll = 0
 hover_raises = false # Hover focuses only; clicks and keybinds raise.
+refocus_raises = false
 
 [input.cursor]
 # follows_focus = true
