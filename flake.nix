@@ -9,17 +9,20 @@
     cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     # nix-software-center.url = "github:snowfallorg/nix-software-center";
 
-    # umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     appinix = {
       url = "github:litc0x3B/appinix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    recomplauncher = {
-      url = "github:elripalda/RecompLauncher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # recomplauncher = {
+    #   url = "github:elripalda/RecompLauncher";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     sda-qt6 = {
       url = "github:litc0x3B/selectdefaultapplication-Qt6";
@@ -129,7 +132,7 @@
         qtengine.nixosModules.default
         home-manager.nixosModules.home-manager
         # inputs.noctalia.nixosModules.default
-        # inputs.umbriel.nixosModules.default
+        inputs.umbriel.nixosModules.default
         inputs.cachyos-kernel.nixosModules.cachyos-eac
         inputs.cachyos-kernel.nixosModules.epic-eac
         {
@@ -142,7 +145,7 @@
             nix-index-database.homeModules.default
             rc-sync.homeManagerModules.default
             nix-flatpak.homeManagerModules.nix-flatpak
-            # inputs.umbriel.homeModules.default
+            inputs.umbriel.homeModules.default
             inputs.appinix.homeModules.default
             # inputs.chromium-webapps.homeManagerModules.default
             { programs.nix-index-database.comma.enable = true; }
