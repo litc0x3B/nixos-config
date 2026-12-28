@@ -4,6 +4,11 @@ let
   initHook = flag: "sh /run/host${config.xdg.configHome}/${initHooksDir}/init-${flag}.sh";
 
   initScripts = {
+    share-systemd = ''
+      ln -s /run/host/run/systemd/system /run/systemd
+      mkdir -p /run/dbus
+      ln -s /run/host/run/dbus/system_bus_socket /run/dbus  
+    '';
     base-pre = ''
       # chaotic aur
       pacman-key --init
@@ -17,10 +22,6 @@ let
       EOF
 
       pacman -Syu --noconfirm
-
-      ln -s /run/host/run/systemd/system /run/systemd
-      mkdir -p /run/dbus
-      ln -s /run/host/run/dbus/system_bus_socket /run/dbus
     '';
 
     base = ''
@@ -49,13 +50,22 @@ in
 
   programs.distrobox = {
     enable = true;
-    package = pkgs.unstable.distrobox;
+    package = pkgs.distrobox;
 
     settings = {
       clean_path = 1;
     };
 
     containers = {
+      fedora = 
+        {
+          image = "fedora";
+          packages = builtins.concatStringsSep " " [
+            "fzf"
+            "zoxide"
+            ""
+          ];
+        };
       arch-base =
         let
           packages = [
@@ -73,11 +83,11 @@ in
         in
         {
           image = "archlinux:latest";
-          pre_init_hooks = initHook "base-pre";
+          pre_init_hooks = [(initHook "base-pre") (initHook "share-systemd")];
           additional_packages = "${builtins.concatStringsSep " " packages}";
           init_hooks = initHook "base";
           nvidia = builtins.elem "nvidia" osConfig.services.xserver.videoDrivers;
-          entry = false;
+          entry = true;
         };
       arch =
         let
@@ -88,7 +98,6 @@ in
             "aspnet-targeting-pack"
             "python"
             "visual-studio-code-bin"
-            "appmanager"
           ];
         in
         {

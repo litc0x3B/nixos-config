@@ -1,5 +1,5 @@
 [general]
-autostart = ["umbriel msg workspace-switch STACKING2", "umbriel msg workspace-switch STACKING1", "noctalia"]
+# autostart = ["umbriel msg workspace-switch STACKING2", "umbriel msg workspace-switch STACKING1", "noctalia"]
 # "sleep 3 && definer --launch-at-startup"
 
 [output.DVI-D-1]
@@ -21,26 +21,28 @@ position = [0, 0]
 
 
 
-[[workspace]]
-order = 1
-name = "STACKING1"
-home_output = "DVI-D-1"
-layout.mode = "stacking"
-# layout.struts.left = -6
-# layout.struts.right = -6
-# layout.struts.top = -5
-# layout.struts.bottom = -5
+# [[workspace]]
+# order = 1
+# name = "STACKING1"
+# home_output = "DVI-D-1"
+# layout.mode = "stacking"
+# # layout.struts.left = -6
+# # layout.struts.right = -6
+# # layout.struts.top = -5
+# # layout.struts.bottom = -5
+
+
+# [[workspace]]
+# order = 1
+# name = "STACKING2"
+# home_output = "HDMI-A-1"
+# layout.mode = "stacking"
+# layout.struts.left = -5
 
 [layout]
 gap = 4
+mode = "dwindle"
 
-
-[[workspace]]
-order = 1
-name = "STACKING2"
-home_output = "HDMI-A-1"
-layout.mode = "stacking"
-layout.struts.left = -5
 
 
 # Route Gamescope to the virtual Sunshine output during a stream;

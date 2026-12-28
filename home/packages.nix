@@ -1,6 +1,9 @@
 { pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
+    gnome-console
+    gnome-font-viewer
+    gnome-clocks
     # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
     (boilr.overrideAttrs (oldAttrs: {
       src = pkgs.fetchFromGitHub {
@@ -12,6 +15,7 @@
 
       cargoHash = "sha256-G6FBBAV7Qri+rgRIpxn95yH+B6txALnY7CuW11jlSR4=";
     }))
+    peazip
     sgdboop
     unstable.steam-art-manager
     euphonica
@@ -22,7 +26,7 @@
     # here i started adding packages to the top of the list cuz i'm lazy bitch and don't want to scroll
     xdg-terminal-exec # what is that?
     heroic
-
+    
     # dorion  #discord client
     (lutris.override {
       lutris-unwrapped = lutris-unwrapped.overridePythonAttrs (old: {

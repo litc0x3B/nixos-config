@@ -29,22 +29,6 @@
     terminal = "kitty";
   };
 
-  programs.qtengine = {
-    enable = true;
-    config = {
-      theme = {
-        colorScheme = "/home/litc/.local/share/color-schemes/noctalia.colors";
-        iconTheme = config.home-manager.users.litc.gtk.iconTheme.name;
-        style = "breeze";
-      };
-      misc = {
-        singleClickActivate = false;
-        menusHaveIcons = true;
-        shortcutsForContextMenus = true;
-      };
-    };
-  };
-
   programs.steam = {
     enable = true;
     package = pkgs.steam;
@@ -63,7 +47,7 @@
     recommendedServices.enable = true;
   };
 
-  programs.dconf.enable = true;
+  programs.gnome-disks.enable = true;
 
-  programs.umbriel.enable = true;
+  programs.dconf.enable = true;
 }

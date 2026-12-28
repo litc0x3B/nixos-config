@@ -53,11 +53,11 @@ in
           urgent_text = "#{{colors.on_error.default.hex_stripped}}FF";
         };
 
-        title_bar = {
-          background = "#{{colors.surface_container.default.hex_stripped}}CC";
-          background_unfocused = "#{{colors.surface.default.hex_stripped}}CC";
-          text = "#{{colors.on_surface.default.hex_stripped}}FF";
-          text_unfocused = "#{{colors.on_surface_variant.default.hex_stripped}}FF";
+        title_bar = rec {
+          background = "#{{colors.background.default.hex_stripped}}CC";
+          background_unfocused = background;
+          text = "#{{colors.on_background.default.hex_stripped}}FF";
+          text_unfocused = text;
           close = "#{{colors.error.default.hex_stripped}}FF";
           close_glyph = "#{{colors.on_error.default.hex_stripped}}FF";
           close_glyph_hover = "#{{colors.on_error.default.hex_stripped}}FF";

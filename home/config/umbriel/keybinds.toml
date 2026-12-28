@@ -112,7 +112,7 @@
 "Mod+BracketLeft" = "window-consume-or-expel-left"
 "Mod+BracketRight" = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
-"Mod+Alt+T" = "layout-toggle-split"
+"Mod+Alt+S" = "layout-toggle-split"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"

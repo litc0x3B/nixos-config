@@ -110,24 +110,29 @@
     };
   };
 
-  # Автоматическое монтирование жесткого диска 1TB (ядерный драйвер ntfs3)
+  # Автоматическое монтирование жесткого диска 1TB
   fileSystems."/mnt/storage" = {
-    device = "/dev/disk/by-uuid/1E2A51B62A518BA1";
-    fsType = "ntfs3";
-    options = [
+    label = "hdd-old";
+    fsType = "ext4";
+    options = [ 
+      "defaults"
+      "errors=remount-ro,nofail"
       "nofail"
-      "x-systemd.automount"
       "x-gvfs-show"
-      "uid=1000"
-      "gid=100"
-      "dmask=027"
-      "fmask=0022"
-      "iocharset=utf8"
-      "noatime"
-      "prealloc"
-      "force"
     ];
   };
+
+  fileSystems."/mnt/storage2" = {
+    label = "hdd-new";
+    fsType = "ext4";
+    options = [ 
+      "defaults"
+      "errors=remount-ro,nofail"
+      "nofail"
+      "x-gvfs-show"
+    ];
+  };
+
 
   services.hardware.openrgb = {
     enable = true;

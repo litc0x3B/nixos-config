@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }:
 {
@@ -50,9 +51,19 @@
     gtk4.extraConfig = {
       gtk-decoration-layout = ":minimize,close";
     };
+
+    font.size = 10;
+    font.name = "Inter";
   };
 
   dconf.settings."org/gnome/desktop/wm/preferences" = {
     button-layout = ":minimize,close";
   };
+
+   dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      text-scaling-factor = lib.mkDefault 1;
+    };
+  };
+
 }

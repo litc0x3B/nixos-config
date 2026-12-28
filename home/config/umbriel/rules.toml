@@ -188,6 +188,56 @@ title_bar = "negotiated"
 # corner_radius = 0
 # shadow = false
 
+# Disable borders and compositor effects for Wine/Proton, Lutris, and Steam game windows.
+[[window_rule]]
+match.app_id = [
+  "^gamescope$",
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = ["^epicgameslauncher.exe$"]
+corner_radius = 0
+
+
+[[window_rule]]
+match.app_id = [
+  "^steam_app_.*$",
+  "^steam_proton$",
+  "^wine.*$",
+  "\\.[eE][xX][eE]$",
+]
+match.is_fullscreen = false
+border_width = 0
+outer_border_width = 0
+# corner_radius = 0
+shadow = false
+# blur = false
+default_floating = true
+
+
+[[window_rule]]
+match.xdg_tag = "^proton-game$"
+match.is_fullscreen = false
+border_width = 0
+outer_border_width = 0
+# corner_radius = 0
+shadow = false
+# blur = false
+default_floating = true
+
+
+[[window_rule]]
+match.content_type = "game"
+match.is_fullscreen = false
+border_width = 0
+outer_border_width = 0
+# corner_radius = 0
+shadow = false
+# blur = false
+default_floating = true
+
+
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/

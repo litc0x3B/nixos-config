@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  config,
   ...
 }:
 
@@ -14,27 +15,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
-
-    # # Запрещаем Chromium/Electron/WebRTC-клиентам менять громкость источников захвата
-    # # (микрофона и виртуального источника vencord-screen-share при демонстрации экрана в Vesktop)
-    # extraConfig.pipewire-pulse."99-block-webrtc-source-volume" = {
-    #   "pulse.rules" = [
-    #     {
-    #       matches = [
-    #         { "application.name" = "vesktop"; }
-    #         { "application.name" = "WEBRTC VoiceEngine"; }
-    #         { "application.name" = "Chromium"; }
-    #         { "application.name" = "Chromium input"; }
-    #         { "application.process.binary" = "Discord"; }
-    #         { "application.process.binary" = "vesktop"; }
-    #         { "application.process.binary" = "electron"; }
-    #       ];
-    #       actions = {
-    #         quirks = [ "block-source-volume" ];
-    #       };
-    #     }
-    #   ];
-    # };
   };
 
   environment.sessionVariables = {
@@ -44,7 +24,35 @@
 
   environment.pathsToLink = [ "/share/icons" ];
 
-  fonts.packages = [ pkgs.nerd-fonts.fira-code ];
+  fonts.packages = with pkgs; [ nerd-fonts.fira-code inter];
+
+    programs.qtengine = {
+    enable = true;
+    config = {
+      theme = {
+        colorScheme = "/home/litc/.local/share/color-schemes/noctalia.colors";
+        iconTheme = config.home-manager.users.litc.gtk.iconTheme.name;
+        style = "breeze";
+      };
+      misc = {
+        singleClickActivate = false;
+        menusHaveIcons = true;
+        shortcutsForContextMenus = true;
+      };
+
+      font = {
+        family = "Inter";
+        size = 10;
+        weight = -1;
+      };
+
+      fontFixed = {
+        family = "FiraCode Nerd Font";
+        size = 10;
+        weight = -1;
+      };
+    };
+  };
 
   # Display Manager / Greeter (по умолчанию Noctalia Greeter)
   services.displayManager.noctalia-greeter = {
@@ -71,6 +79,9 @@
       };
     };
   };
+
+  programs.umbriel.enable = true;
+
 
   # GNOME Keyring & unlock via greetd PAM
   services.gnome.gnome-keyring.enable = true;

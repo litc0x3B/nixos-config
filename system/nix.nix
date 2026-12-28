@@ -54,6 +54,8 @@
       # "@wheel"
     ];
     inherit ((import ../flake.nix).nixConfig) extra-substituters extra-trusted-public-keys;
+
+    auto-optimise-store = true;
   };
 
   nix =

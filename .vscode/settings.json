@@ -9,11 +9,11 @@
                 ]
             },
             "nixpkgs": {
-                "expr": "(builtins.getFlake (toString ./.)).nixosConfigurations.\"litc-nixos-vm\".pkgs"
+                "expr": "(builtins.getFlake (toString ./.)).nixosConfigurations.\"litc-nixos-desktop\".pkgs"
             },
             "options": {
                 "nixos": {
-                    "expr": "(builtins.getFlake (toString ./.)).nixosConfigurations.\"litc-nixos-vm\".options"
+                    "expr": "(builtins.getFlake (toString ./.)).nixosConfigurations.\"litc-nixos-desktop\".options"
                 },
                 "home-manager": {
                     "expr": "(builtins.getFlake (toString ./.)).nixosConfigurations.\"litc-nixos-vm\".options.home-manager.users.type.getSubOptions []"

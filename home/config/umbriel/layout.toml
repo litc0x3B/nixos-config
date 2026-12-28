@@ -27,6 +27,9 @@ gap = 8
 [layout.scrolling]
 default_extent_fraction = 0.5
 
+[layout.dwindle]
+preserve_split = true
+
 
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
