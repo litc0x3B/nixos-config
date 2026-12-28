@@ -18,6 +18,18 @@
       definer = {
         mode = "wrapper";
       };
+      umbriel-settings = {
+        # extraPkgs = [
+        #   (pkgs.python3.withPackages (
+        #     pkgs: with pkgs; [
+        #       pyside6
+        #       tomlkit
+        #       lupa
+        #     ]
+        #   ))
+        #   pkgs.qt6.qtwebengine
+        # ];
+      };
     };
   };
 }

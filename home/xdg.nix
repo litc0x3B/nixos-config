@@ -54,4 +54,13 @@
       StartupWMClass = "chrome-gemini.google.com__app-Default";
     };
   };
+
+  xdg.desktopEntries.nixsearch = {
+    name = "NixOS Search";
+    exec = "${lib.getExe pkgs.chromium} --app=https://search.nixos.org/";
+    icon = ./nix-icon.svg;
+    settings = {
+      StartupWMClass = "chrome-search.nixos.org-Default";
+    };
+  };
 }

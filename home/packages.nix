@@ -1,7 +1,13 @@
 { pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
-    gnome-console
+
+
+    glib #umbriel settings
+    xdg-utils #umbriel settings
+    libnotify #umbriel settings
+
+
     gnome-font-viewer
     gnome-clocks
     # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
@@ -26,7 +32,7 @@
     # here i started adding packages to the top of the list cuz i'm lazy bitch and don't want to scroll
     xdg-terminal-exec # what is that?
     heroic
-    
+
     # dorion  #discord client
     (lutris.override {
       lutris-unwrapped = lutris-unwrapped.overridePythonAttrs (old: {
@@ -67,6 +73,8 @@
         numpy
         onnxruntime
         pillow
+
+        tomlkit #umbriel settings
       ]
     ))
 

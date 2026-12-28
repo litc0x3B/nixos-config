@@ -14,28 +14,28 @@
       ]
     },
     "definer": {
-      "version": "0.5.2-definer-desktop-prod",
-      "url": "https://github.com/lumetrium/definer/releases/download/v0.5.2-definer-desktop-prod/Definer-0.5.2-linux-x64.AppImage",
-      "hash": "sha256-VW9fosZZ0e6+TUk+e2XFC5OaLDMBDe//NkUzsk1FESg=",
+      "version": "2.4.5-definer-desktop",
+      "url": "https://github.com/lumetrium/definer/releases/download/v2.4.5-definer-desktop/Definer-2.4.5-linux-x64.AppImage",
+      "hash": "sha256-CjWu5ISwpnMY/KQoTQEHkEIkOh6Dw9y6LBGc19+jXbQ=",
       "tags": [
         "desktop"
       ],
       "source": {
         "type": "github",
         "repo": "lumetrium/definer",
-        "assetUpdatedAt": "2026-11-22T18:52:23Z",
-        "assetDigest": "sha256:556f5fa2c659d1eebe4d493e7b65c50b939a2c33010defff364533b24d451128"
+        "assetUpdatedAt": "2026-12-22T20:11:22Z",
+        "assetDigest": "sha256:0a35aee484b0a67318fca4284d01079042243a1e83c3dcba2c119cd7dfa35db4"
       }
     },
     "osu-lazer": {
-      "version": "2026.1117.0-lazer",
-      "url": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.AppImage",
-      "hash": "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=",
+      "version": "2026.1223.1-lazer",
+      "url": "https://github.com/ppy/osu/releases/download/2026.1223.1-lazer/osu.AppImage",
+      "hash": "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=",
       "source": {
         "type": "github",
         "repo": "ppy/osu",
-        "assetUpdatedAt": "2026-11-17T08:21:11Z",
-        "assetDigest": "sha256:4ebbcb5b581c036f16785500af5c8d13ad1e6d93196fd36be8f245c2a0ea1d2d"
+        "assetUpdatedAt": "2026-12-23T11:20:51Z",
+        "assetDigest": "sha256:b839857532eece00f74c80863b87fc927bb818312c6e0c89d975de0f83e8993d"
       },
       "tags": [
         "desktop"
@@ -50,6 +50,17 @@
         "repo": "BigBoot/Afterglow",
         "assetUpdatedAt": "2025-12-30T18:42:39Z",
         "assetDigest": "sha256:b7ec8a60e20be496422d2cff987f9b3119eaf98d95ae667057b382abce0f6310"
+      }
+    },
+    "umbriel-settings": {
+      "version": "0.5.0",
+      "url": "https://github.com/0rz0rz0rz/Umbriel-Settings/releases/download/v0.5.0/Umbriel-Settings-0.5.0-x86_64.AppImage",
+      "hash": "sha256-82ckWTz5UxubuiherM081VUlk5OM1051qtwZo4hdpyc=",
+      "source": {
+        "type": "github",
+        "repo": "0rz0rz0rz/Umbriel-Settings",
+        "assetUpdatedAt": "2026-12-27T23:17:48Z",
+        "assetDigest": "sha256:f36724593cf9531b9bba285eaccd3cd5552593938cd74e75aadc19a3885da727"
       }
     }
   }

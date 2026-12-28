@@ -157,5 +157,8 @@ with pkgs;
 
   openal
   binutils
+
+  #mine
+  libxkbfile
 ]
 ++ (pkgs.appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)

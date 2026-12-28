@@ -9,6 +9,12 @@
 let
   tomlFormat = pkgs.formats.toml { };
   umbrielThemeFile = tomlFormat.generate "umbriel-theme.toml" config.my.noctalia.umbrielTheme;
+  umbrielSettingsPaletteFile = pkgs.writeText "umbriel-settings-palette.conf" ''
+    # Written by Noctalia for Umbriel Settings; regenerated on every theme change.
+    <* for name, value in colors *>
+    {{ name }}={{ value.default.hex }}
+    <* endfor *>
+  '';
 in
 {
   options.my.noctalia.umbrielTheme = lib.mkOption {
@@ -107,6 +113,10 @@ in
       [theme.templates.user.umbriel]
       input_path = "${umbrielThemeFile}"
       output_path = "${config.home.homeDirectory}/.config/umbriel/noctalia-theme.toml"
+
+      [theme.templates.user.umbriel_settings]
+      input_path = "${umbrielSettingsPaletteFile}"
+      output_path = "${config.home.homeDirectory}/.config/umbriel-settings/noctalia-palette.conf"
 
       [theme.templates.user.obsidian_extra]
       input_path = "/home/litc/.local/state/noctalia/community-templates/obsidian/obsidian.css"
