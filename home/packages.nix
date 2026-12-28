@@ -11,16 +11,16 @@
     gnome-font-viewer
     gnome-clocks
     # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
-    (boilr.overrideAttrs (oldAttrs: {
-      src = pkgs.fetchFromGitHub {
-        owner = "Saransh719";
-        repo = "BoilR";
-        rev = "e0a2bba8cd598c8e2f1d4599df05d9e274bb65da";
-        hash = "sha256-IUNJBOASrl7CJ3/5BBKJDTp+awpEFI+Dkqc1semtpVg=";
-      };
-
-      cargoHash = "sha256-G6FBBAV7Qri+rgRIpxn95yH+B6txALnY7CuW11jlSR4=";
-    }))
+#     (boilr.overrideAttrs (oldAttrs: {
+#       src = pkgs.fetchFromGitHub {
+#         owner = "Saransh719";
+#         repo = "BoilR";
+#         rev = "e0a2bba8cd598c8e2f1d4599df05d9e274bb65da";
+#         hash = "sha256-IUNJBOASrl7CJ3/5BBKJDTp+awpEFI+Dkqc1semtpVg=";
+#       };
+#
+#       cargoHash = "sha256-G6FBBAV7Qri+rgRIpxn95yH+B6txALnY7CuW11jlSR4=";
+#     }))
     peazip
     sgdboop
     unstable.steam-art-manager
