@@ -39,9 +39,10 @@
     #   flake = false;
     # };
 
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia/cachix";
-    # };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-alien = {
       url = "github:thiagokokada/nix-alien";
       # inputs.nixpkgs.follows = "nixpkgs";
@@ -131,7 +132,7 @@
         # noctalia-greeter.nixosModules.default
         qtengine.nixosModules.default
         home-manager.nixosModules.home-manager
-        # inputs.noctalia.nixosModules.default
+        inputs.noctalia.nixosModules.default
         inputs.umbriel.nixosModules.default
         inputs.cachyos-kernel.nixosModules.cachyos-eac
         inputs.cachyos-kernel.nixosModules.epic-eac
