@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -45,6 +46,7 @@
 
     # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
     recommendedServices.enable = true;
+    package = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/no/noctalia/package.nix" {};
   };
 
   programs.gnome-disks.enable = true;

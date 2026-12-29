@@ -9,10 +9,10 @@
     cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     # nix-software-center.url = "github:snowfallorg/nix-software-center";
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # umbriel = {
+    #   url = "github:noctalia-dev/umbriel/cachix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     appinix = {
       url = "github:litc0x3B/appinix";
@@ -39,10 +39,10 @@
     #   flake = false;
     # };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia/cachix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     nix-alien = {
       url = "github:thiagokokada/nix-alien";
       # inputs.nixpkgs.follows = "nixpkgs";
@@ -132,8 +132,8 @@
         # noctalia-greeter.nixosModules.default
         qtengine.nixosModules.default
         home-manager.nixosModules.home-manager
-        inputs.noctalia.nixosModules.default
-        inputs.umbriel.nixosModules.default
+        # inputs.noctalia.nixosModules.default
+        # inputs.umbriel.nixosModules.default
         inputs.cachyos-kernel.nixosModules.cachyos-eac
         inputs.cachyos-kernel.nixosModules.epic-eac
         {
@@ -146,7 +146,7 @@
             nix-index-database.homeModules.default
             rc-sync.homeManagerModules.default
             nix-flatpak.homeManagerModules.nix-flatpak
-            inputs.umbriel.homeModules.default
+            # inputs.umbriel.homeModules.default
             inputs.appinix.homeModules.default
             # inputs.chromium-webapps.homeManagerModules.default
             { programs.nix-index-database.comma.enable = true; }

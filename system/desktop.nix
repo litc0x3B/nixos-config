@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  inputs,
   ...
 }:
 
@@ -81,6 +82,8 @@
   };
 
   programs.umbriel.enable = true;
+  programs.umbriel.package = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/um/umbriel/package.nix" {};
+  programs.umbriel.portalPackage = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix" {};
 
 
   # GNOME Keyring & unlock via greetd PAM
