@@ -1,7 +1,7 @@
 config_version = 20
 
 [accessibility]
-ui_scale = 0.85000000521540642
+ui_scale = 0.8500000052154064
 
 [bar.bar2]
 center = [ "media", "bar_3", "bar_4" ]
@@ -24,15 +24,14 @@ end = [
     "session"
 ]
 position = "top"
-start = [ "launcher", "taskbar_3", "workspaces", "taskbar-laptop" ]
 thickness = 41
 
 [bar.default]
 background_opacity = 0.9499999787658453
 border_width = 0.0
-capsule_opacity = 0.95999997854232788
+capsule_opacity = 0.9599999785423279
 capsule_radius = 13
-capsule_thickness = 0.70999998785555363
+capsule_thickness = 0.7099999878555536
 center = [ "group:g3", "media-laptop" ]
 color = "primary"
 enabled = true
@@ -43,7 +42,8 @@ padding = 10
 panel_overlap = -1
 radius_top_left = 0
 radius_top_right = 0
-scale = 0.95000000670552254
+scale = 0.9500000067055225
+start = [ "launcher", "group:g1", "taskbar_laptop" ]
 thickness = 45
 
     [[bar.default.capsule_group]]
@@ -55,7 +55,7 @@ thickness = 45
     fill = "surface_container"
     id = "g1"
     members = [ "wallpaper", "wallhaven", "w-engine-widget" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -67,7 +67,7 @@ thickness = 45
     fill = "surface_container"
     id = "g2"
     members = [ "battery", "brightness", "volume" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -80,7 +80,7 @@ thickness = 45
     foreground = "on_primary"
     id = "g3"
     members = [ "control-center", "cpu", "ram", "audio_visualizer" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -93,7 +93,7 @@ thickness = 45
     foreground = "on_surface"
     id = "g4"
     members = [ "tray_group_icon", "tray" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -105,7 +105,7 @@ thickness = 45
     fill = "surface_container"
     id = "g6"
     members = [ "network", "bluetooth" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -117,7 +117,7 @@ thickness = 45
     fill = "surface_container"
     id = "g8"
     members = [ "status_2", "notifications", "keyboard_layout", "clock" ]
-    opacity = 0.94999998807907104
+    opacity = 0.949999988079071
     padding = 6.0
 
 [control_center.media]
@@ -150,7 +150,7 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = true
-        background_opacity = 0.95000000000000007
+        background_opacity = 0.9500000000000001
         background_padding = 8
         background_radius = 20
         bands = 48
@@ -202,7 +202,7 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = true
-        background_opacity = 0.95000000000000007
+        background_opacity = 0.9500000000000001
         background_radius = 20
         bands = 48
         centered = false
@@ -237,12 +237,12 @@ widget_order = [
         show_when_idle = false
 
 [dock]
-active_opacity = 0.99999997764825821
+active_opacity = 0.9999999776482582
 background_opacity = 0.9499999787658453
 cross_axis_padding = 6
 enabled = false
 icon_size = 36
-inactive_opacity = 0.99999997764825821
+inactive_opacity = 0.9999999776482582
 item_spacing = 3
 main_axis_padding = 7
 margin_edge = 4
@@ -329,7 +329,7 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 960.00006103515625
+    cx = 960.0000610351562
     cy = 897.999755859375
     output = "Virtual-1"
     placement_height = 1080.0
@@ -422,8 +422,8 @@ widget_order = [
         show_when_idle = true
 
 [notification]
-background_opacity = 0.92999997921288013
-offset_y = 4
+background_opacity = 0.9299999792128801
+offset_y = 6
 position = "top_right"
 
 [osd]
@@ -443,8 +443,10 @@ enabled = [
 
 [shell]
 corner_radius_scale = 1.5000000223517418
+settings_window_translucent = false
 
     [shell.panel]
+    floating_offset = 6
     open_near_click_session = true
     session_position = "auto"
     transparency_mode = "solid"
@@ -528,13 +530,10 @@ hide_when_empty = true
 capsule_fill = "surface_container"
 only_active_workspace = false
 
-[widget.taskbar-laptop]
+[widget.taskbar_laptop]
 group_by_workspace = true
-icon_scale = 0.80000000000000004
+show_running = true
 type = "taskbar"
-
-[widget.taskbar_3]
-enabled = false
 
 [widget.workspaces]
 enabled = false

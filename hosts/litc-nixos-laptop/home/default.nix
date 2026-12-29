@@ -30,6 +30,7 @@ in
       package = lib.mkForce (pkgs.tela-icon-theme);
       name = lib.mkForce "Tela-purple-light";
     };
+    font.size = lib.mkForce 11;
   };
 
   home.pointerCursor.name = lib.mkForce "Bibata-Modern-Ice";

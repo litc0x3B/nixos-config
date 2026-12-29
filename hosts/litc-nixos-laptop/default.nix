@@ -56,17 +56,16 @@
   services.displayManager.noctalia-greeter.cursorTheme.name = lib.mkForce "Bibata-Modern-Ice";
 
   programs.qtengine = {
-    enable = true;
     config = {
       theme = {
         font = {
           # family = "Sans Serif";
-          size = 10;
+          size = lib.mkForce 11;
           # weight = -1;
         };
         fontFixed = {
           # family = "FiraCode Nerd Font";
-          size = 10;
+          size = lib.mkForce 11;
           # weight = -1;
         };
       };
