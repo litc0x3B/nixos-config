@@ -16,7 +16,7 @@ order = [ "default", "bar2" ]
     background_opacity = 0.7999999821186066
     border_width = 0.5
     capsule_thickness = 0.8699999842792749
-    center = [ "bar_3", "audio_visualizer", "bar_4" ]
+    center = [ "bar_3", "audio_visualizer", "bar_4", "bar_5" ]
     concave_edge_corners = false
     enabled = true
     end = [
@@ -307,24 +307,14 @@ border_width = 0.5
 concave_edge_corners = false
 cross_axis_padding = 3
 enabled = true
-icon_size = 47
+icon_size = 45
 inactive_opacity = 0.9999999776482582
 item_spacing = 0
 launcher_position = "none"
 main_axis_padding = 9
 margin_edge = 4
 margin_ends = 34
-pinned = [
-    "firefox",
-    "vesktop",
-    "code",
-    "org.telegram.desktop",
-    "dev.zed.Zed",
-    "steam",
-    "net.lutris.Lutris",
-    "org.gnome.Nautilus",
-    "kitty"
-]
+pinned = [ "firefox", "org.gnome.Nautilus", "dev.zed.Zed", "code", "vesktop", "org.telegram.desktop", "steam" ]
 radius = 27
 reserve_space = false
 show_dots = true
@@ -558,6 +548,9 @@ details_placement = "floating"
 flake_dir = "/home/litc/Nixos"
 nixos_configuration = "litc-nixos-desktop"
 
+[plugin_settings."noctalia/timer"]
+panel_placement = "floating"
+
 [plugin_settings."noctalia/translator"]
 target_lang = "ru"
 
@@ -608,7 +601,8 @@ enabled = [
     "aristides/udiskie",
     "yahya637/process-monitor",
     "noctalia/umbriel-companion",
-    "tadomika_ari/w-engine"
+    "tadomika_ari/w-engine",
+    "noctalia/timer"
 ]
 
 [shell]
@@ -616,6 +610,7 @@ avatar_path = "/nix/store/ckyhndk7pcx4xv0dzv1hcpsxjd04wcss-lavenza-breakfast.jpg
 button_borders = true
 card_borders = true
 external_ip_enabled = true
+font_family = "Inter"
 input_borders = true
 launch_apps_as_systemd_services = true
 niri_overview_type_to_launch_enabled = true
@@ -636,7 +631,10 @@ umbriel_overview_type_to_launch_enabled = true
     app_grid = true
     category_icons_only = true
     default_view = "all"
-    layout = "full"
+    layout = "startmenu"
+
+        [shell.launcher.providers.panels]
+        global = true
 
         [shell.launcher.providers.session]
         global = true
@@ -679,7 +677,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.window_switcher]
     mru = true
-    style = "carousel"
+    style = "grid"
 
 [system.monitor]
 gpu_poll_seconds = 3
@@ -690,11 +688,11 @@ community_palette = "Tokyo Night Storm"
 custom_palette = "693509-fs"
 mode = "dark"
 source = "wallpaper"
-terminal_colors = "standard"
+terminal_colors = "palette"
 wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty" ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty", "luciole" ]
     community_ids = [
         "antigravity",
         "pywalfox",
@@ -722,8 +720,12 @@ wallpaper_scheme = "m3-fruit-salad"
         output_path = "/home/litc/.local/state/noctalia/plugin-data/kyle-palette-creator/live-snapshot.json"
 
         [theme.templates.user.umbriel]
-        input_path = "/nix/store/df0j702gkyainrmn0g66cri7f8l0gqpv-umbriel-theme.toml"
+        input_path = "/nix/store/gj8vg1b5phr7x01v6bjm2dv8g063si2m-umbriel-theme.toml"
         output_path = "/home/litc/.config/umbriel/noctalia-theme.toml"
+
+        [theme.templates.user.umbriel_settings]
+        input_path = "/nix/store/lg3090k4lmg4gspk4rr8gq1nx7psv8mg-umbriel-settings-palette.conf"
+        output_path = "/home/litc/.config/umbriel-settings/noctalia-palette.conf"
 
 [wallpaper]
 directory = "/home/litc/Pictures/"
@@ -732,19 +734,19 @@ transition_duration = 1400
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/litc/Pictures/Wallpapers/693509.png"
+    path = "/home/litc/Pictures/693509.png"
 
     [wallpaper.last]
-    path = "/home/litc/Pictures/Wallpapers/693509.png"
+    path = "/home/litc/Pictures/693509.png"
 
     [wallpaper.monitor.sunshine]
     enabled = false
 
     [wallpaper.monitors.DVI-D-1]
-    path = "/home/litc/Pictures/Wallpapers/693509.png"
+    path = "/home/litc/Pictures/693509.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/litc/Pictures/Wallpapers/693509.png"
+    path = "/home/litc/Pictures/693509.png"
 
     [wallpaper.monitors.Virtual-1]
     path = "/home/litc/Pictures/wallpaper.png"
@@ -764,6 +766,12 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/litc/Pictures/Wallpapers/693509.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-fruit-salad"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/litc/Pictures/693509.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-fruit-salad"
 
@@ -792,6 +800,9 @@ enable_scroll = false
 show_temps = false
 show_vram = false
 type = "yahya637/process-monitor:bar"
+
+[widget.bar_5]
+type = "noctalia/timer:bar"
 
 [widget.cat]
 cat_size = 32

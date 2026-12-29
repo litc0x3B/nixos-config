@@ -686,6 +686,10 @@ default_floating = true
 [[window_rule]]
 default_floating = true
 match = {title = "^Noctalia Settings$"}
+# GUI rule name: steam floating
+[[window_rule]]
+match = {app_id = "^steam$" }
+default_floating = true
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
