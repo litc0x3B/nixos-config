@@ -1,13 +1,6 @@
 { pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
-
-
-    glib #umbriel settings
-    xdg-utils #umbriel settings
-    libnotify #umbriel settings
-
-
     gnome-font-viewer
     gnome-clocks
     # inputs.nix-software-center.packages.${stdenv.hostPlatform.system}.nix-software-center
@@ -73,8 +66,6 @@
         numpy
         onnxruntime
         pillow
-
-        tomlkit #umbriel settings
       ]
     ))
 

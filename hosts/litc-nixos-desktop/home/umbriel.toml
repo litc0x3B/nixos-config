@@ -41,7 +41,7 @@ position = [0, 0]
 
 [layout]
 gap = 4
-mode = "dwindle"
+mode = "stacking"
 
 
 
