@@ -24,7 +24,7 @@ autostart = ["noctalia"]
 xwayland = true
 show_cheatsheet = false
 focus_on_activate = true
-attach_modal_dialogs = false
+attach_modal_dialogs = true
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 honor_restored_maximize = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -686,7 +686,6 @@ default_floating = true
 [[window_rule]]
 default_floating = true
 match = {title = "^Noctalia Settings$"}
-# GUI rule name: steam floating
 [[window_rule]]
 match = {app_id = "^steam$" }
 default_floating = true
@@ -788,8 +787,6 @@ dim = 0.8
 blur = false
 
 [animation.dialogs]
-enabled = true
-dim = 0.3
 
 [animation.border]
 enabled = true

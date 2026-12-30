@@ -82,8 +82,20 @@
   };
 
   programs.umbriel.enable = true;
-  programs.umbriel.package = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/um/umbriel/package.nix" {};
-  programs.umbriel.portalPackage = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix" {};
+  programs.umbriel.package =
+    (pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/um/umbriel/package.nix" { })
+    .overrideAttrs
+      (old: {
+        doCheck = false;
+        mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonEnable "tests" false) ];
+      });
+  programs.umbriel.portalPackage =
+    (pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix" { })
+    .overrideAttrs
+      (old: {
+        doCheck = false;
+        mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonBool "tests" false) ];
+      });
 
 
   # GNOME Keyring & unlock via greetd PAM

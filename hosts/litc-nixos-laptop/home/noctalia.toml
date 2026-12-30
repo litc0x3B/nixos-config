@@ -192,7 +192,7 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 136.0
     box_width = 160.0
-    cx = 107.0
+    cx = 99.0
     cy = 468.0
     output = "eDP-1"
     placement_height = 768.0
@@ -234,6 +234,8 @@ widget_order = [
         color_2 = "tertiary"
         mirrored = true
         reversed = false
+        shadow = false
+        show_forecast = true
         show_when_idle = false
 
 [dock]
@@ -444,6 +446,9 @@ enabled = [
 [shell]
 corner_radius_scale = 1.5000000223517418
 settings_window_translucent = false
+
+    [shell.launcher]
+    layout = "simple"
 
     [shell.panel]
     floating_offset = 6
