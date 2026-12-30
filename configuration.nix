@@ -11,6 +11,7 @@
   imports = [
     ./system/fhs-compat.nix
     ./system/programs.nix
+    ./system/ccache.nix
     # ./system/v2rayn.nix
     ./system/nix.nix
     ./system/packages.nix

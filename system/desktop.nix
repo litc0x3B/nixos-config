@@ -81,21 +81,32 @@
     };
   };
 
-  programs.umbriel.enable = true;
-  programs.umbriel.package =
-    (pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/um/umbriel/package.nix" { })
-    .overrideAttrs
-      (old: {
-        doCheck = false;
-        mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonEnable "tests" false) ];
-      });
-  programs.umbriel.portalPackage =
-    (pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix" { })
-    .overrideAttrs
-      (old: {
-        doCheck = false;
-        mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonBool "tests" false) ];
-      });
+  programs.umbriel =
+    let
+      ccacheArgs = lib.optionalAttrs config.programs.ccache.enable {
+        stdenv = pkgs.ccacheStdenv;
+      };
+    in
+    {
+      enable = true;
+      package =
+        (pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/um/umbriel/package.nix" ccacheArgs)
+        .overrideAttrs
+          (old: {
+            doCheck = false;
+            mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonEnable "tests" false) ];
+          });
+      portalPackage =
+        (pkgs.callPackage
+          "${inputs.nixpkgs-unstable}/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix"
+          ccacheArgs
+        )
+        .overrideAttrs
+          (old: {
+            doCheck = false;
+            mesonFlags = (old.mesonFlags or [ ]) ++ [ (lib.mesonBool "tests" false) ];
+          });
+    };
 
 
   # GNOME Keyring & unlock via greetd PAM

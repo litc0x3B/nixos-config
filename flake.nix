@@ -87,8 +87,8 @@
 
   nixConfig = {
     extra-substituters = [
-      "https://noctalia.cachix.org"
-      "https://cache.lantian.pub/lantian"
+      # "https://noctalia.cachix.org"
+      "https://cache.lantian.pub/lantian" #cachy kernel
       # "https://sda-qt6.cachix.org"
     ];
     extra-trusted-public-keys = [

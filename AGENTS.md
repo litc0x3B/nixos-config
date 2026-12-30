@@ -13,6 +13,7 @@ NixOS flake configuration with Home Manager for multiple hosts (`litc-nixos-vm`,
   - `system/desktop.nix` — Display manager (`greetd` + `noctalia-greeter`), PipeWire, portals, fonts, and GNOME services.
   - `system/virtualisation.nix` — Podman and container registry settings.
   - `system/programs.nix` — System-level `programs.*` configuration.
+  - `system/ccache.nix` — CCache module, Nix sandbox path, and `ccacheWrapper` overlay.
   - `system/non-nix-fixes.nix` — FHS compatibility mounts for fonts, themes, and icons (bindfs).
   - `system/fhs-compat.nix` — FHS compatibility (nix-ld, appimage-run with DwarFS support and shared libraries).
   - `system/v2rayn.nix` — Patched `v2rayn` package and `sing-box-tun` capability wrapper for passwordless TUN mode.
